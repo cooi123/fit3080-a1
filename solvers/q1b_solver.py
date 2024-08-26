@@ -21,22 +21,44 @@ def q1b_solver(problem: q1b_problem):
 # DO NOT MODIFY END #
 #-------------------#
 
+from collections import namedtuple
+Node = namedtuple("Node", ["g_cost",  "coordinate", "path"])
 class AStarData:
     # YOUR CODE HERE
-    def __init__(self):
-        pass
+    def __init__(self, start, goals):
+        self.goals = goals
+        self.openList = util.PriorityQueue()
+        self.openList.push(Node(0,start,[]),0)
+        self.closedList = {}
 
 def astar_initialise(problem: q1b_problem):
     # YOUR CODE HERE
-    astarData = AStarData()
-    astarData.x = 'stuff'
-    astarData.y = 123
+    start,goals = problem.getStartState()
+    print(f"start: {start} goals: {goals}")
+    astarData = AStarData(start,goals)
+
+
     return astarData
 
 def astar_loop_body(problem: q1b_problem, astarData: AStarData):
-    # YOUR CODE HERE
-    util.raiseNotDefined()  # Delete this line
+    node = astarData.openList.pop()
+    # if reached goal state return True and path to goal
+    if problem.isGoalState(node.coordinate):
+        return True, node.path
+    # else expand the node and return False
+    if astarData.closedList.get(node.coordinate) is not None:
+        return False, []
+    astarData.closedList[node.coordinate] = node.g_cost
+    neighbours =problem.getSuccessors(node.coordinate)
 
+    for neighbour in neighbours:
+        g_cost = node.g_cost + 1
+        h_cost = astar_heuristic(neighbour[0], astarData.goals)
+        f_cost = g_cost + h_cost
+        print(f"neighbour: {neighbour} g_cost: {g_cost} h_cost: {h_cost} f_cost: {f_cost}, path: {node.path + [neighbour[1]]}")
+        astarData.openList.push(Node(f_cost, neighbour[0], node.path + [neighbour[1]]), f_cost)
+    return False, neighbours
 def astar_heuristic(current, goals):
-    # YOUR CODE HERE
-    return 0
+    # using Manhattan disctance
+    distances =[util.manhattanDistance(current, goal) for goal in goals]
+    return min(distances)
