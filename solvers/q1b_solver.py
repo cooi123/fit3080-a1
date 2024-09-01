@@ -54,8 +54,8 @@ def astar_loop_body(problem: q1b_problem, astarData: AStarData):
     for neighbour in neighbours:
         g_cost = node.g_cost + 1
         h_cost = astar_heuristic(neighbour[0], astarData.goals)
-        f_cost = g_cost + h_cost
-        print(f"neighbour: {neighbour} g_cost: {g_cost} h_cost: {h_cost} f_cost: {f_cost}, path: {node.path + [neighbour[1]]}")
+        f_cost = g_cost + 10* h_cost
+        # print(f"neighbour: {neighbour} g_cost: {g_cost} h_cost: {h_cost} f_cost: {f_cost}, path: {node.path + [neighbour[1]]}")
         astarData.openList.push(Node(f_cost, neighbour[0], node.path + [neighbour[1]]), f_cost)
     return False, neighbours
 def astar_heuristic(current, goals):
