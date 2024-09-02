@@ -6,7 +6,7 @@ import util
 from game import Actions, Agent, Directions
 from logs.search_logger import log_function
 from pacman import GameState
-
+from collections import namedtuple
 
 class q1c_problem:
     """
@@ -30,12 +30,16 @@ class q1c_problem:
     @log_function
     def getStartState(self):
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        food = self.startingGameState.getFood()
+        startPos = self.startingGameState.getPacmanPosition()
+        StartState = namedtuple('StartState', ['startPos', 'goal'])
+        return StartState(startPos, food.asList())
 
     @log_function
     def isGoalState(self, state):
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        x, y = state
+        return self.startingGameState.hasFood(x, y)
 
     @log_function
     def getSuccessors(self, state):
@@ -50,5 +54,13 @@ class q1c_problem:
          cost of expanding to that successor
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        successors = []
+        for action in [Directions.NORTH, Directions.SOUTH, Directions.EAST, Directions.WEST]:
+            x, y = state
+            dx, dy = Actions.directionToVector(action)
+            nextx, nexty = int(x + dx), int(y + dy)
+            if not self.startingGameState.hasWall(nextx, nexty):
+                successors.append(((nextx, nexty), action))
+
+        return successors
 
