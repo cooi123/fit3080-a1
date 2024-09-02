@@ -45,5 +45,39 @@ class Q2_Agent(Agent):
         """
         logger = logging.getLogger('root')
         logger.info('MinimaxAgent')
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        return self.minimax(gameState, self.depth, 0)
+
+    def minimax(self, gameState, depth, agentIndex):
+        legalActions = gameState.getLegalActions(agentIndex)
+        v = float('-inf')
+        bestAction = "Stop"
+        for action in legalActions:
+            maxV= self.max_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex)
+            if maxV > v:
+                v = maxV
+                bestAction = action
+
+        print(f"value: {v}, action: {bestAction}")
+        return bestAction
+
+    def max_value(self, gameState, depth, agentIndex):
+        if depth == 0 or gameState.isWin() or gameState.isLose():
+            return self.evaluationFunction(gameState)
+        v = float('-inf')
+        for action in gameState.getLegalActions(agentIndex):
+            v = max(v, self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1))
+        return v
+
+
+    def min_value(self, gameState, depth, agentIndex):
+        if depth == 0 or gameState.isWin() or gameState.isLose():
+            return self.evaluationFunction(gameState)
+        v = float('inf')
+        for action in gameState.getLegalActions(agentIndex):
+            if agentIndex == gameState.getNumAgents() - 1:
+                v = min(v, self.max_value(gameState.generateSuccessor(agentIndex, action), depth - 1, 0))
+            else:
+                v = min(v, self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1))
+        return v
+
+
