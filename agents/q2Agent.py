@@ -45,6 +45,7 @@ class Q2_Agent(Agent):
         """
         logger = logging.getLogger('root')
         logger.info('MinimaxAgent')
+
         return self.minimax(gameState, self.depth, 0)
 
     def minimax(self, gameState, depth, agentIndex):
@@ -52,7 +53,7 @@ class Q2_Agent(Agent):
         v = float('-inf')
         bestAction = "Stop"
         for action in legalActions:
-            maxV= self.max_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex)
+            maxV= self.max_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex, float('-inf'), float('inf'))
             if maxV > v:
                 v = maxV
                 bestAction = action
@@ -60,24 +61,39 @@ class Q2_Agent(Agent):
         print(f"value: {v}, action: {bestAction}")
         return bestAction
 
-    def max_value(self, gameState, depth, agentIndex):
+    def max_value(self, gameState, depth, agentIndex, alpha, beta):
         if depth == 0 or gameState.isWin() or gameState.isLose():
             return self.evaluationFunction(gameState)
         v = float('-inf')
         for action in gameState.getLegalActions(agentIndex):
-            v = max(v, self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1))
+            v2 = self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1, alpha, beta)
+            if v2 > v:
+                v = v2
+                alpha = max(alpha, v)
+            if v >= beta:
+                return v
         return v
 
 
-    def min_value(self, gameState, depth, agentIndex):
+    def min_value(self, gameState, depth, agentIndex, alpha, beta):
         if depth == 0 or gameState.isWin() or gameState.isLose():
             return self.evaluationFunction(gameState)
         v = float('inf')
         for action in gameState.getLegalActions(agentIndex):
             if agentIndex == gameState.getNumAgents() - 1:
-                v = min(v, self.max_value(gameState.generateSuccessor(agentIndex, action), depth - 1, 0))
+                v2 =  self.max_value(gameState.generateSuccessor(agentIndex, action), depth - 1, 0, alpha, beta)
             else:
-                v = min(v, self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1))
+                v2 =  self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1, alpha, beta)
+
+            if v2 < v:
+                v = v2
+                beta = min(beta, v)
+            if v <= alpha:
+                return v
+
         return v
+
+
+
 
 
