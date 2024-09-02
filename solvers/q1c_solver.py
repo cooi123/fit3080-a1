@@ -10,6 +10,7 @@ from problems.q1c_problem import q1c_problem
 #-------------------#
 # DO NOT MODIFY END #
 #-------------------#
+
 from collections import namedtuple
 Node = namedtuple("Node", ["g_cost",  "coordinate", "path"])
 
