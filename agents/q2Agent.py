@@ -20,7 +20,7 @@ def scoreEvaluationFunction(currentGameState):
 
 class Q2_Agent(Agent):
 
-    def __init__(self, evalFn = 'scoreEvaluationFunction', depth = '3'):
+    def __init__(self, evalFn = 'scoreEvaluationFunction', depth = '2'):
         self.index = 0 # Pacman is always agent index 0
         self.evaluationFunction = util.lookup(evalFn, globals())
         self.depth = int(depth)
@@ -45,7 +45,6 @@ class Q2_Agent(Agent):
         """
         logger = logging.getLogger('root')
         logger.info('MinimaxAgent')
-
         return self.minimax(gameState, self.depth, 0)
 
     def minimax(self, gameState, depth, agentIndex):
@@ -76,15 +75,14 @@ class Q2_Agent(Agent):
 
 
     def min_value(self, gameState, depth, agentIndex, alpha, beta):
-        if depth == 0 or gameState.isWin() or gameState.isLose():
+        if depth==0 or gameState.isWin() or gameState.isLose():
             return self.evaluationFunction(gameState)
         v = float('inf')
         for action in gameState.getLegalActions(agentIndex):
             if agentIndex == gameState.getNumAgents() - 1:
-                v2 =  self.max_value(gameState.generateSuccessor(agentIndex, action), depth - 1, 0, alpha, beta)
+                v2 = self.max_value(gameState.generateSuccessor(agentIndex, action), depth - 1, 0, alpha, beta)
             else:
-                v2 =  self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1, alpha, beta)
-
+                v2 = self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1, alpha, beta)
             if v2 < v:
                 v = v2
                 beta = min(beta, v)
