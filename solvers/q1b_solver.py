@@ -31,6 +31,7 @@ class AStarData:
         self.openList.push(Node(0,start,[]),0)
         self.closedList = {}
         self.currentGoal = None
+        self.added ={}
 
 def astar_initialise(problem: q1b_problem):
     # YOUR CODE HERE
@@ -46,8 +47,6 @@ def astar_loop_body(problem: q1b_problem, astarData: AStarData):
         node = astarData.openList.pop()
         # if reached goal state return True and path to goal
 
-    if problem.isGoalState(node.coordinate):
-        return True, node.path
     astarData.closedList[node.coordinate] = node.g_cost
     neighbours =problem.getSuccessors(node.coordinate)
     for neighbour in neighbours:
@@ -56,8 +55,10 @@ def astar_loop_body(problem: q1b_problem, astarData: AStarData):
         f_cost = g_cost + h_cost
         astarData.currentGoal = currentGoal
         # print(f"neighbour: {neighbour} g_cost: {g_cost} h_cost: {h_cost} f_cost: {f_cost}, path: {node.path + [neighbour[1]]}")
-        if astarData.closedList.get(neighbour[0]) is None:
-            astarData.openList.push(Node(f_cost, neighbour[0], node.path + [neighbour[1]]), f_cost)
+        if problem.isGoalState(neighbour[0]):
+            return True, node.path + [neighbour[1]]
+        astarData.openList.push(Node(f_cost, neighbour[0], node.path + [neighbour[1]]), f_cost)
+            # astarData.added[neighbour[0]] = f_cost
     return False, node
 def astar_heuristic(current, goals, currentGoal):
     # using Manhattan disctance
@@ -67,5 +68,6 @@ def astar_heuristic(current, goals, currentGoal):
         if distance < min:
             min = distance
             currentGoal = goal
+
     return min, currentGoal
 
