@@ -57,7 +57,7 @@ def astar_loop_body(problem: q1b_problem, astarData: AStarData):
         # print(f"neighbour: {neighbour} g_cost: {g_cost} h_cost: {h_cost} f_cost: {f_cost}, path: {node.path + [neighbour[1]]}")
         if problem.isGoalState(neighbour[0]):
             return True, node.path + [neighbour[1]]
-        astarData.openList.push(Node(f_cost, neighbour[0], node.path + [neighbour[1]]), f_cost)
+        astarData.openList.push(Node(g_cost, neighbour[0], node.path + [neighbour[1]]), f_cost)
             # astarData.added[neighbour[0]] = f_cost
     return False, node
 def astar_heuristic(current, goals, currentGoal):
