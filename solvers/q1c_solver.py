@@ -28,6 +28,8 @@ def q1c_solver(problem: q1c_problem):
     data.visited(goal)
     while data.goals:
         goal, path = astar(goal, problem,data)
+        if goal is None:
+            break
         data.visited(goal)
         mainPath += path
     return mainPath
@@ -49,7 +51,7 @@ def astar(initialState, problem, data):
             h_cost = astar_heuristic(successor, data.goals)
             f_cost = g_cost + h_cost
             openList.push((g_cost,successor , path + [action]),f_cost)
-    return None
+    return None, None
 def astar_heuristic(state, goals):
 
     return min([util.manhattanDistance(state, goal) for goal in goals])
