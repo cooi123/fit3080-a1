@@ -20,10 +20,11 @@ def scoreEvaluationFunction(currentGameState):
 
 class Q2_Agent(Agent):
 
-    def __init__(self, evalFn = 'scoreEvaluationFunction', depth = '2'):
+    def __init__(self, evalFn = 'scoreEvaluationFunction', depth = '5'):
         self.index = 0 # Pacman is always agent index 0
         self.evaluationFunction = util.lookup(evalFn, globals())
         self.depth = int(depth)
+
 
     @log_function
     def getAction(self, gameState: GameState):
@@ -45,7 +46,10 @@ class Q2_Agent(Agent):
         """
         logger = logging.getLogger('root')
         logger.info('MinimaxAgent')
-        return self.minimax(gameState, self.depth, 0)
+        ghost= gameState.getGhostPositions()
+        #decrease depth by number of ghosts
+        self.depth -= len(ghost)
+        return self.minimax(gameState,self.depth , 0)
 
     def minimax(self, gameState, depth, agentIndex):
         legalActions = gameState.getLegalActions(agentIndex)
@@ -61,7 +65,7 @@ class Q2_Agent(Agent):
         return bestAction
 
     def max_value(self, gameState, depth, agentIndex, alpha, beta):
-        if depth == 0 or gameState.isWin() or gameState.isLose():
+        if depth <= 0 or gameState.isWin() or gameState.isLose():
             return self.evaluationFunction(gameState)
         v = float('-inf')
         for action in gameState.getLegalActions(agentIndex):
@@ -75,7 +79,10 @@ class Q2_Agent(Agent):
 
 
     def min_value(self, gameState, depth, agentIndex, alpha, beta):
-        if depth==0 or gameState.isWin() or gameState.isLose():
+        ghostDistance = gameState.getGhostPosition(agentIndex)
+        # if manhattanDistance(ghostDistance, gameState.getPacmanPosition()) > 5:
+        #     return self.evaluationFunction(gameState)
+        if depth<=0 or gameState.isWin() or gameState.isLose():
             return self.evaluationFunction(gameState)
         v = float('inf')
         for action in gameState.getLegalActions(agentIndex):
