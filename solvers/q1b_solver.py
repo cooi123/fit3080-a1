@@ -41,18 +41,19 @@ def astar_initialise(problem: q1b_problem):
 
 def astar_loop_body(problem: q1b_problem, astarData: AStarData):
     node = astarData.openList.pop()
-    # if reached goal state return True and path to goal
+
+    while node.coordinate in astarData.closedList and not astarData.openList.isEmpty():
+        node = astarData.openList.pop()
+        # if reached goal state return True and path to goal
+
     if problem.isGoalState(node.coordinate):
         return True, node.path
-    # else expand the node and return False
-    if astarData.closedList.get(node.coordinate) is not None:
-        return False, []
     astarData.closedList[node.coordinate] = node.g_cost
     neighbours =problem.getSuccessors(node.coordinate)
     for neighbour in neighbours:
         g_cost = node.g_cost + 1
         h_cost, currentGoal = astar_heuristic(neighbour[0], astarData.goals, currentGoal=astarData.currentGoal)
-        f_cost = g_cost + 10* h_cost
+        f_cost = g_cost + h_cost
         astarData.currentGoal = currentGoal
         # print(f"neighbour: {neighbour} g_cost: {g_cost} h_cost: {h_cost} f_cost: {f_cost}, path: {node.path + [neighbour[1]]}")
         if astarData.closedList.get(neighbour[0]) is None:
