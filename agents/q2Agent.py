@@ -19,24 +19,36 @@ def scoreEvaluationFunction(currentGameState):
     return currentGameState.getScore()
 def foodEvaluationFunction(currentGameState):
 
+    agentNum = currentGameState.getNumAgents()
     foodList = currentGameState.getFood().asList()
     pacmanPos = currentGameState.getPacmanPosition()
-    ghosts = currentGameState.getGhostPositions()
-    distanceToFood = [manhattanDistance(pacmanPos, food) for food in foodList]
+    ghotsPos = {i: currentGameState.getGhostPosition(i) for i in range(1, agentNum)}
     score = currentGameState.getScore()
     capsuleList = currentGameState.getCapsules()
+
+    distanceToFood = [manhattanDistance(pacmanPos, food) for food in foodList]
     distanceToCapsule = [manhattanDistance(pacmanPos, capsule) for capsule in capsuleList]
-    foodScore = sum(1/distance if distance >0 else 1 for distance in distanceToFood) if distanceToFood else 1
-    #only eat capsules if they are close
-    distanceToGhost = [manhattanDistance(pacmanPos, ghost) for ghost in ghosts]
-    scaredGhosts = [ghost for ghost in ghosts if currentGameState.getGhostState(1).scaredTimer > 0]
-    totalDistanceToGhost = sum(distanceToGhost) if sum(distanceToGhost) > 0 else 1
-    distanceToScaredGhosts = [manhattanDistance(pacmanPos, ghost) for ghost in scaredGhosts] if scaredGhosts else []
+    distanceToGhost = [manhattanDistance(pacmanPos, ghost) for ghost in ghotsPos.values()]
+
+    foodScore = sum(1/distance if distance > 0 else 1 for distance in distanceToFood) if distanceToFood else 1
+
+    scaredGhosts = [i for i in range(1, agentNum )if currentGameState.getGhostState(i).scaredTimer > 0]
+
+    distanceToScaredGhosts = [manhattanDistance(pacmanPos, ghotsPos[ghost]) for ghost in scaredGhosts] if scaredGhosts else []
+    totalDistanceToGhost = sum(distanceToGhost) if distanceToGhost else 1
     totalDistanceToScaredGhosts = sum(distanceToScaredGhosts) if distanceToScaredGhosts else 1
-    # if min(distanceToScaredGhosts) < 2 and min(distanceToScaredGhosts) > 0:
-    #     return score + 2 * 1/min(distanceToScaredGhosts)
-    # else:
-    return score + foodScore + 1/totalDistanceToGhost + 5 * 1/totalDistanceToScaredGhosts
+
+    if min(distanceToGhost) < 5:
+        if distanceToCapsule:
+            # Prioritize eating capsules if close and ghosts are nearby
+            return score + foodScore + 1 / totalDistanceToGhost + 5 * 1 / totalDistanceToScaredGhosts + 10 * 1 / min(
+                distanceToCapsule)
+
+        # Consideration for the end-game: If only a few regular dots are left, prioritize clearing them
+    if len(foodList) <= 5:
+        return score + 10 * foodScore + 1 / totalDistanceToGhost + 5 * 1 / totalDistanceToScaredGhosts
+
+    return score + foodScore + 1 / totalDistanceToGhost + 5 * 1 / totalDistanceToScaredGhosts
 
 
 class Q2_Agent(Agent):
@@ -97,13 +109,10 @@ class Q2_Agent(Agent):
                 return bestAction
         #tie breaker
         optimalActions = [action for action in optimalActions if action[0] == v]
-        index =0
         if len(optimalActions)>1:
             print(f"tie breaker with {optimalActions}")
-            # evalu = [(foodEvaluationFunction(gameState.generateSuccessor(agentIndex, action[1])),action[1]) for action in optimalActions]
-            # bestAction = max(evalu)[1]
+            bestAction = random.choice(optimalActions)[1]
 
-        #     bestAction =optimalAction
         print(f"bestAction: {bestAction}")
         return bestAction
 
