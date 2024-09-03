@@ -35,7 +35,7 @@ def foodEvaluationFunction(currentGameState):
     scaredGhosts = [i for i in range(1, agentNum )if currentGameState.getGhostState(i).scaredTimer > 0]
 
     distanceToScaredGhosts = [manhattanDistance(pacmanPos, ghotsPos[ghost]) for ghost in scaredGhosts] if scaredGhosts else []
-    totalDistanceToGhost = sum(distanceToGhost) if distanceToGhost else 1
+    totalDistanceToGhost = sum(distanceToGhost) if distanceToGhost and sum(distanceToGhost)>0 else 1
     totalDistanceToScaredGhosts = sum(distanceToScaredGhosts) if distanceToScaredGhosts else 1
 
     if min(distanceToGhost) < 5:
@@ -43,10 +43,6 @@ def foodEvaluationFunction(currentGameState):
             # Prioritize eating capsules if close and ghosts are nearby
             return score + foodScore + 1 / totalDistanceToGhost + 5 * 1 / totalDistanceToScaredGhosts + 10 * 1 / min(
                 distanceToCapsule)
-
-        # Consideration for the end-game: If only a few regular dots are left, prioritize clearing them
-    if len(foodList) <= 5:
-        return score + 10 * foodScore + 1 / totalDistanceToGhost + 5 * 1 / totalDistanceToScaredGhosts
 
     return score + foodScore + 1 / totalDistanceToGhost + 5 * 1 / totalDistanceToScaredGhosts
 
