@@ -49,7 +49,7 @@ def foodEvaluationFunction(currentGameState):
 
 class Q2_Agent(Agent):
 
-    def __init__(self, evalFn = 'foodEvaluationFunction', depth = '2'):
+    def __init__(self, evalFn = 'scoreEvaluationFunction', depth = '2'):
         self.index = 0 # Pacman is always agent index 0
         self.evaluationFunction = util.lookup(evalFn, globals())
         self.depth = int(depth)

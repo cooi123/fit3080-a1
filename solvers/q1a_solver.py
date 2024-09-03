@@ -31,8 +31,7 @@ class AStarData:
         self.openList = util.PriorityQueue()
         #initialised starting position with cost of 0 and empty path
         self.openList.push(Node(0,start,[]),0)
-        self.nodeCost = {start:0}
-        self.closedList = {}
+        self.closedList = {start:0}
 
 def astar_initialise(problem: q1a_problem):
     # YOUR CODE HERE
@@ -51,15 +50,18 @@ def astar_loop_body(problem: q1a_problem, astarData: AStarData, verbose =False):
     neighbours =problem.getSuccessors(node.coordinate)
     for coord, action, cost in neighbours:
 
-        g_cost = astarData.nodeCost[node.coordinate] + cost
+        g_cost = astarData.closedList[node.coordinate] + cost
         h_cost = astar_heuristic(coord, astarData.goal)
         f_cost = g_cost + h_cost
         #if not explored or more optimal
-        if coord not in astarData.nodeCost or g_cost < astarData.nodeCost[coord]:
-            astarData.nodeCost[coord] = g_cost
+        if coord not in astarData.closedList or g_cost < astarData.closedList[coord]:
+            astarData.closedList[coord] = g_cost
             astarData.openList.push(Node(g_cost,coord, node.path + [action]), f_cost)
     return False, neighbours
 def astar_heuristic(current, goal):
     # using Manhattan disctance
     return util.manhattanDistance(current, goal)
+    # return euclideanDistance(current, goal)
 
+def euclideanDistance(current, goal):
+    return ((current[0]-goal[0])**2 + (current[1]-goal[1])**2)**0.5

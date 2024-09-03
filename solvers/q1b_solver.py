@@ -60,9 +60,10 @@ def astar_heuristic(current, goals, currentGoal):
     # using Manhattan disctance
     min = float('inf')
     for goal in goals:
-        distance = util.manhattanDistance(current, goal) if goal ==currentGoal else util.manhattanDistance(current, goal) *1.25
+        distance = util.manhattanDistance(current, goal) if goal ==currentGoal else util.manhattanDistance(current, goal) *1.5
         if distance < min:
             min = distance
             currentGoal = goal
     return min, currentGoal
+
 
