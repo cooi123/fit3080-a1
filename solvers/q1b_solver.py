@@ -32,6 +32,7 @@ class AStarData:
         self.closedList = {}
         self.currentGoal = None
         self.added ={}
+        self.nodeCost = {start:0}
 
 def astar_initialise(problem: q1b_problem):
     # YOUR CODE HERE
@@ -42,23 +43,18 @@ def astar_initialise(problem: q1b_problem):
 
 def astar_loop_body(problem: q1b_problem, astarData: AStarData):
     node = astarData.openList.pop()
-
-    while node.coordinate in astarData.closedList and not astarData.openList.isEmpty():
-        node = astarData.openList.pop()
-        # if reached goal state return True and path to goal
-
     astarData.closedList[node.coordinate] = node.g_cost
     neighbours =problem.getSuccessors(node.coordinate)
-    for neighbour in neighbours:
-        g_cost = node.g_cost + 1
-        h_cost, currentGoal = astar_heuristic(neighbour[0], astarData.goals, currentGoal=astarData.currentGoal)
+    for coord, action, cost in neighbours:
+        g_cost = astarData.nodeCost[node.coordinate] + cost
+        h_cost, currentGoal = astar_heuristic(coord, astarData.goals, currentGoal=astarData.currentGoal)
         f_cost = g_cost + h_cost
         astarData.currentGoal = currentGoal
-        # print(f"neighbour: {neighbour} g_cost: {g_cost} h_cost: {h_cost} f_cost: {f_cost}, path: {node.path + [neighbour[1]]}")
-        if problem.isGoalState(neighbour[0]):
-            return True, node.path + [neighbour[1]]
-        astarData.openList.push(Node(g_cost, neighbour[0], node.path + [neighbour[1]]), f_cost)
-            # astarData.added[neighbour[0]] = f_cost
+        if problem.isGoalState(coord):
+            return True, node.path + [action]
+        if coord not in astarData.nodeCost or g_cost < astarData.nodeCost[coord]:
+            astarData.nodeCost[coord] = g_cost
+            astarData.openList.push(Node(g_cost, coord, node.path + [action]), f_cost)
     return False, node
 def astar_heuristic(current, goals, currentGoal):
     # using Manhattan disctance
@@ -68,6 +64,5 @@ def astar_heuristic(current, goals, currentGoal):
         if distance < min:
             min = distance
             currentGoal = goal
-
     return min, currentGoal
 

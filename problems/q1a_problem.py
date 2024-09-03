@@ -57,6 +57,7 @@ class q1a_problem:
          cost of expanding to that successor
         """
         successors = []
+        #test out all possible direction to move to
         for action in [Directions.NORTH, Directions.SOUTH, Directions.EAST, Directions.WEST]:
             x, y = state
             dx, dy = Actions.directionToVector(action)

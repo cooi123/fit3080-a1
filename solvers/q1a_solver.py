@@ -29,34 +29,35 @@ class AStarData:
     def __init__(self, start, goal):
         self.goal = goal
         self.openList = util.PriorityQueue()
+        #initialised starting position with cost of 0 and empty path
         self.openList.push(Node(0,start,[]),0)
+        self.nodeCost = {start:0}
         self.closedList = {}
 
 def astar_initialise(problem: q1a_problem):
     # YOUR CODE HERE
     start,goal = problem.getStartState()
     astarData = AStarData(start,goal)
-
-
     return astarData
 
-def astar_loop_body(problem: q1a_problem, astarData: AStarData):
+def astar_loop_body(problem: q1a_problem, astarData: AStarData, verbose =False):
+    if astarData.openList.isEmpty():
+        return True, []
+    #get the node with minimum f_cost
     node = astarData.openList.pop()
     # if reached goal state return True and path to goal
     if problem.isGoalState(node.coordinate):
         return True, node.path
-    # else expand the node and return False
-    if astarData.closedList.get(node.coordinate) is not None:
-        return False, []
-    astarData.closedList[node.coordinate] = node.g_cost
     neighbours =problem.getSuccessors(node.coordinate)
+    for coord, action, cost in neighbours:
 
-    for neighbour in neighbours:
-        g_cost = node.g_cost + 1
-        h_cost = astar_heuristic(neighbour[0], astarData.goal)
+        g_cost = astarData.nodeCost[node.coordinate] + cost
+        h_cost = astar_heuristic(coord, astarData.goal)
         f_cost = g_cost + h_cost
-        print(f"neighbour: {neighbour} g_cost: {g_cost} h_cost: {h_cost} f_cost: {f_cost}, path: {node.path + [neighbour[1]]}")
-        astarData.openList.push(Node(f_cost, neighbour[0], node.path + [neighbour[1]]), f_cost)
+        #if not explored or more optimal
+        if coord not in astarData.nodeCost or g_cost < astarData.nodeCost[coord]:
+            astarData.nodeCost[coord] = g_cost
+            astarData.openList.push(Node(g_cost,coord, node.path + [action]), f_cost)
     return False, neighbours
 def astar_heuristic(current, goal):
     # using Manhattan disctance

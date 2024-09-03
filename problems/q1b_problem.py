@@ -56,6 +56,7 @@ class q1b_problem:
         """
         "*** YOUR CODE HERE ***"
         successors = []
+        #test out all possible direction to move to
         for action in [Directions.NORTH, Directions.SOUTH, Directions.EAST, Directions.WEST]:
             x, y = state
             dx, dy = Actions.directionToVector(action)
