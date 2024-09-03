@@ -20,10 +20,12 @@ def scoreEvaluationFunction(currentGameState):
 
 class Q2_Agent(Agent):
 
-    def __init__(self, evalFn = 'scoreEvaluationFunction', depth = '5'):
+    def __init__(self, evalFn = 'scoreEvaluationFunction', depth = '3'):
         self.index = 0 # Pacman is always agent index 0
         self.evaluationFunction = util.lookup(evalFn, globals())
         self.depth = int(depth)
+        self.alpha = float('-inf')
+        self.beta = float('inf')
 
 
     @log_function
@@ -48,28 +50,38 @@ class Q2_Agent(Agent):
         logger.info('MinimaxAgent')
         ghost= gameState.getGhostPositions()
         #decrease depth by number of ghosts
-        self.depth -= len(ghost)
-        return self.minimax(gameState,self.depth , 0)
+
+        return self.minimax(gameState,self.depth, 0)
 
     def minimax(self, gameState, depth, agentIndex):
         legalActions = gameState.getLegalActions(agentIndex)
         v = float('-inf')
         bestAction = "Stop"
+        alpha = float('-inf')
+        beta = float('inf')
         for action in legalActions:
-            maxV= self.max_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex, float('-inf'), float('inf'))
+            # print(f"alpha: {alpha}, beta: {beta}")
+            maxV= self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex+1, alpha, beta)
+            print(f"maxV: {maxV} for action: {action}")
             if maxV > v:
                 v = maxV
                 bestAction = action
+                alpha = max(alpha, v)
+            if v >= beta:
+                return bestAction
 
         print(f"value: {v}, action: {bestAction}")
         return bestAction
 
     def max_value(self, gameState, depth, agentIndex, alpha, beta):
-        if depth <= 0 or gameState.isWin() or gameState.isLose():
-            return self.evaluationFunction(gameState)
+        if depth < 0 or gameState.isWin() or gameState.isLose():
+            score = self.evaluationFunction(gameState)
+            print(f"score: {score} at depth: {depth} for agent: {agentIndex}")
+            return score
         v = float('-inf')
         for action in gameState.getLegalActions(agentIndex):
             v2 = self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1, alpha, beta)
+            print(f"v2: {v2} at depth: {depth}: for agent: {agentIndex} for action: {action}")
             if v2 > v:
                 v = v2
                 alpha = max(alpha, v)
@@ -82,14 +94,17 @@ class Q2_Agent(Agent):
         ghostDistance = gameState.getGhostPosition(agentIndex)
         # if manhattanDistance(ghostDistance, gameState.getPacmanPosition()) > 5:
         #     return self.evaluationFunction(gameState)
-        if depth<=0 or gameState.isWin() or gameState.isLose():
-            return self.evaluationFunction(gameState)
+        if depth<0 or gameState.isWin() or gameState.isLose():
+            score = self.evaluationFunction(gameState)
+            print(f"score: {score} at depth: {depth} for agent: {agentIndex}")
+            return score
         v = float('inf')
         for action in gameState.getLegalActions(agentIndex):
             if agentIndex == gameState.getNumAgents() - 1:
                 v2 = self.max_value(gameState.generateSuccessor(agentIndex, action), depth - 1, 0, alpha, beta)
             else:
                 v2 = self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1, alpha, beta)
+            print(f"v2: {v2} at depth: {depth} for agent: {agentIndex} for action: {action}")
             if v2 < v:
                 v = v2
                 beta = min(beta, v)
