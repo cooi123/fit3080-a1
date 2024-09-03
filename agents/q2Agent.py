@@ -49,7 +49,7 @@ def foodEvaluationFunction(currentGameState):
 
 class Q2_Agent(Agent):
 
-    def __init__(self, evalFn = 'scoreEvaluationFunction', depth = '2'):
+    def __init__(self, evalFn = 'foodEvaluationFunction', depth = '1'):
         self.index = 0 # Pacman is always agent index 0
         self.evaluationFunction = util.lookup(evalFn, globals())
         self.depth = int(depth)
@@ -80,9 +80,6 @@ class Q2_Agent(Agent):
         """
         logger = logging.getLogger('root')
         logger.info('MinimaxAgent')
-        ghost= gameState.getGhostPositions()
-        if len(ghost)> 3:
-            self.depth=1
         return self.minimax(gameState,self.depth, 0)
 
     def minimax(self, gameState, depth, agentIndex,verbose = False):
@@ -106,8 +103,8 @@ class Q2_Agent(Agent):
         #tie breaker
         optimalActions = [action for action in optimalActions if action[0] == v]
         if len(optimalActions)>1:
-            print(f"tie breaker with {optimalActions}")
             bestAction = random.choice(optimalActions)[1]
+
 
         print(f"bestAction: {bestAction}")
         return bestAction
