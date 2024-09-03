@@ -18,6 +18,13 @@ def scoreEvaluationFunction(currentGameState):
     """
     return currentGameState.getScore()
 def foodEvaluationFunction(currentGameState):
+    """
+    Things to consider:
+    1. Food, the closer the better
+    2. Ghost, the further the better
+
+
+    """
 
     agentNum = currentGameState.getNumAgents()
     foodList = currentGameState.getFood().asList()
@@ -49,7 +56,7 @@ def foodEvaluationFunction(currentGameState):
 
 class Q2_Agent(Agent):
 
-    def __init__(self, evalFn = 'foodEvaluationFunction', depth = '1'):
+    def __init__(self, evalFn = 'foodEvaluationFunction', depth = '2'):
         self.index = 0 # Pacman is always agent index 0
         self.evaluationFunction = util.lookup(evalFn, globals())
         self.depth = int(depth)
@@ -128,8 +135,7 @@ class Q2_Agent(Agent):
 
     def min_value(self, gameState, depth, agentIndex, alpha, beta, verbose = False):
         ghostDistance = gameState.getGhostPosition(agentIndex)
-        # if manhattanDistance(ghostDistance, gameState.getPacmanPosition()) > 5:
-        #     return self.evaluationFunction(gameState)
+
         if depth<0 or gameState.isWin() or gameState.isLose():
             score = self.evaluationFunction(gameState)
             if verbose: print(f"score: {score} at depth: {depth} for agent: {agentIndex}")
@@ -139,6 +145,8 @@ class Q2_Agent(Agent):
             if agentIndex == gameState.getNumAgents() - 1:
                 v2 = self.max_value(gameState.generateSuccessor(agentIndex, action), depth - 1, 0, alpha, beta)
             else:
+                if manhattanDistance(ghostDistance, gameState.getPacmanPosition()) > 10:
+                    return self.evaluationFunction(gameState)
                 v2 = self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1, alpha, beta)
             if verbose: print(f"v2: {v2} at depth: {depth} for agent: {agentIndex} for action: {action}")
             if v2 < v:
