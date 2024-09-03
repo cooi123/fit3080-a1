@@ -20,7 +20,7 @@ def scoreEvaluationFunction(currentGameState):
 
 class Q2_Agent(Agent):
 
-    def __init__(self, evalFn = 'scoreEvaluationFunction', depth = '3'):
+    def __init__(self, evalFn = 'scoreEvaluationFunction', depth = '2'):
         self.index = 0 # Pacman is always agent index 0
         self.evaluationFunction = util.lookup(evalFn, globals())
         self.depth = int(depth)
@@ -49,7 +49,6 @@ class Q2_Agent(Agent):
         logger = logging.getLogger('root')
         logger.info('MinimaxAgent')
         ghost= gameState.getGhostPositions()
-        #decrease depth by number of ghosts
 
         return self.minimax(gameState,self.depth, 0)
 
@@ -59,19 +58,30 @@ class Q2_Agent(Agent):
         bestAction = "Stop"
         alpha = float('-inf')
         beta = float('inf')
+        optimalActions = []
         for action in legalActions:
             # print(f"alpha: {alpha}, beta: {beta}")
             maxV= self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex+1, alpha, beta)
+            optimalActions.append((action, maxV))
             print(f"maxV: {maxV} for action: {action}")
-            if maxV > v:
+            if maxV >= v:
                 v = maxV
                 bestAction = action
                 alpha = max(alpha, v)
             if v >= beta:
                 return bestAction
+        #tie breaker
+        optimalActions = [action for action in optimalActions if action[1] == v]
+        closetFood = self.getClosestFood(gameState.getPacmanPosition(), gameState.getFood().asList())
 
-        print(f"value: {v}, action: {bestAction}")
-        return bestAction
+        newPos = [gameState.generateSuccessor(agentIndex, action).getPacmanPosition() for action,cost in optimalActions]
+        print(f"newPos: {newPos}, currentPos: {gameState.getPacmanPosition()}, food list: {gameState.getFood().asList()}")
+        distanceToFood = [manhattanDistance(pos, closetFood) for pos in newPos]
+        print(f"distanceToFood: {distanceToFood}")
+        index = distanceToFood.index(min(distanceToFood))
+
+        print(f"value: {v}, action: {bestAction} from optimalActions: {optimalActions}")
+        return optimalActions[index][0]
 
     def max_value(self, gameState, depth, agentIndex, alpha, beta):
         if depth < 0 or gameState.isWin() or gameState.isLose():
@@ -92,7 +102,7 @@ class Q2_Agent(Agent):
 
     def min_value(self, gameState, depth, agentIndex, alpha, beta):
         ghostDistance = gameState.getGhostPosition(agentIndex)
-        # if manhattanDistance(ghostDistance, gameState.getPacmanPosition()) > 5:
+        # if manhattanDistance(ghostDistance, gameState.getPacmanPosition()) > 10:
         #     return self.evaluationFunction(gameState)
         if depth<0 or gameState.isWin() or gameState.isLose():
             score = self.evaluationFunction(gameState)
@@ -113,7 +123,10 @@ class Q2_Agent(Agent):
 
         return v
 
-
+    def getClosestFood(self, pacManPos, foodList):
+        distanceToFood = [(manhattanDistance(pacManPos, food), food) for food in foodList]
+        index = distanceToFood.index(min(distanceToFood))
+        return distanceToFood[index][1]
 
 
 
