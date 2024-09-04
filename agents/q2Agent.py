@@ -100,11 +100,14 @@ def findShortestPathAstar(currentGameState):
     pacmanPos = currentGameState.getPacmanPosition()
     closedList = set()
     openList = util.PriorityQueue()
+    capsuleList = currentGameState.getCapsules()
+
     openList.push((pacmanPos, 0, []), 0)
     while not openList.isEmpty():
         currentPos, distance, path = openList.pop()
-        if currentGameState.hasFood(*currentPos):
+        if currentGameState.hasFood(*currentPos) or currentPos in capsuleList:
             return path
+
         closedList.add(currentPos)
         for action in [Directions.NORTH, Directions.SOUTH, Directions.EAST, Directions.WEST]:
             x, y = currentPos
@@ -177,7 +180,7 @@ class Q2_Agent(Agent):
         alpha = float('-inf')
         beta = float('inf')
         optimalActions = []
-        closeByGhosts = [i for i in range(1, gameState.getNumAgents()) if gameState.getGhostState(i).scaredTimer == 0 and manhattanDistance(gameState.getPacmanPosition(), gameState.getGhostPosition(i)) < 3]
+        closeByGhosts = [i for i in range(1, gameState.getNumAgents()) if gameState.getGhostState(i).scaredTimer == 0 and manhattanDistance(gameState.getPacmanPosition(), gameState.getGhostPosition(i)) < 7]
         scaredGhosts = [i for i in range(1, gameState.getNumAgents()) if gameState.getGhostState(i).scaredTimer > 0 ]
         if len(closeByGhosts) == 0:
             actions = findShortestPathAstar(gameState)
