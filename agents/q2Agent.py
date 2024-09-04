@@ -17,7 +17,7 @@ def scoreEvaluationFunction(currentGameState):
       (not reflex agents).
     """
     return currentGameState.getScore()
-def foodEvaluationFunction(currentGameState):
+def foodEvaluationFunction(currentGameState, verbose = False):
     """
     Things to consider:
     1. Food, the closer the better
@@ -32,6 +32,7 @@ def foodEvaluationFunction(currentGameState):
     capsuleList = currentGameState.getCapsules()
     scaredGhostPos = [(int(currentGameState.getGhostPosition(i)[0]),int(currentGameState.getGhostPosition(i)[1])) for i in range(1, agentNum) if currentGameState.getGhostState(i).scaredTimer > 0]
     foods = currentGameState.getFood().asList()
+
     #find the closest food, the smaller the better
     # closestFood = findFoodBFS(currentGameState)
     closestFood = min([manhattanDistance(currentGameState.getPacmanPosition(), food) for food in currentGameState.getFood().asList()]+[999])
@@ -44,7 +45,7 @@ def foodEvaluationFunction(currentGameState):
 
     # closestScaredGhost = findClosestObjectBFS(currentGameState, scaredGhostPos)
     closestScaredGhost = min([manhattanDistance(currentGameState.getPacmanPosition(), ghost) for ghost in scaredGhostPos] + [9999])
-    print(
+    if verbose: print(
         f"closestFood: {closestFood}, closestGhost: {closestGhost}, closestCapsule: {closestCapsule}, closestScaredGhost: {closestScaredGhost}")
 
     FOOD_CONSTANT = 10      # Reward for food
@@ -55,23 +56,23 @@ def foodEvaluationFunction(currentGameState):
     FOOD_REMAINING_CONSTANT = 5
     # 1. Prioritize chasing the closest scared ghost if a capsule was eaten
     if closestScaredGhost < 9999:
-        print("Scared ghost")
+        if verbose:print("Scared ghost")
         return score + SCARED_GHOST_BONUS - closestScaredGhost
-
+    if len(foods) <FOOD_REMAINING_CONSTANT:
+        if verbose:print("Remaining Food")
+        return score + 2*FOOD_CONSTANT
     if closestGhost < GHOST_DANGER_DISTANCE:
         # If a ghost is nearby and a capsule is also close, prioritize the capsule
         if closestCapsule < GHOST_DANGER_DISTANCE:
-            print("Capsule")
+            if verbose: print("Capsule")
             return score + CAPSULE_CONSTANT - closestCapsule
         else:
             # If ghost is close and no capsule, apply ghost penalty
-            print("Ghost")
+            if verbose:print("Ghost")
             return score + GHOST_PENALTY
-    if len(foods) <FOOD_REMAINING_CONSTANT:
-        print("Remaining Food")
-        return score + FOOD_CONSTANT
+
     if closestGhost >= GHOST_DANGER_DISTANCE:
-        print("Food")
+        if verbose: print("Food")
         return score + FOOD_CONSTANT - closestFood
 
     return score
@@ -97,7 +98,6 @@ def findFoodBFS(currentGameState):
 
 def findClosestObjectBFS(currentGameState, objPos):
     pacmanPos = currentGameState.getPacmanPosition()
-    print(objPos)
     closedList = set()
     openList = util.Queue()
     openList.push((pacmanPos, 0))
@@ -152,9 +152,9 @@ class Q2_Agent(Agent):
         logger = logging.getLogger('root')
         logger.info('MinimaxAgent')
         n= gameState.getNumAgents()
-        if n>4:
+        if n>3:
             self.depth = 1
-        return self.minimax(gameState,self.depth, 0)
+        return self.minimax(gameState,3, 0)
 
     def minimax(self, gameState, depth, agentIndex,verbose = False):
         legalActions = gameState.getLegalActions(agentIndex)
@@ -163,9 +163,11 @@ class Q2_Agent(Agent):
         alpha = float('-inf')
         beta = float('inf')
         optimalActions = []
+        closeByGhosts = [i for i in range(1, gameState.getNumAgents()) if manhattanDistance(gameState.getGhostPosition(i), gameState.getPacmanPosition()) < 5]
         for action in legalActions:
             # print(f"alpha: {alpha}, beta: {beta}")
-            maxV= self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex+1, alpha, beta)
+
+            maxV= self.min_value(gameState.generateSuccessor(agentIndex, action), depth, closeByGhosts, alpha, beta)
             optimalActions.append(( maxV, action))
             if verbose: print(f"maxV: {maxV} for action: {action}")
             if maxV > v:
@@ -180,17 +182,17 @@ class Q2_Agent(Agent):
             bestAction = random.choice(optimalActions)[1]
 
 
-        print(f"bestAction: {bestAction}")
+        if verbose:print(f"bestAction: {bestAction}")
         return bestAction
 
-    def max_value(self, gameState, depth, agentIndex, alpha, beta, verbose = False):
+    def max_value(self, gameState, depth, agentIndex,agentList, alpha, beta, verbose = False):
         if depth < 0 or gameState.isWin() or gameState.isLose():
             score = self.evaluationFunction(gameState)
             if verbose: print(f"score: {score} at depth: {depth} for agent: {agentIndex}")
             return score
         v = float('-inf')
         for action in gameState.getLegalActions(agentIndex):
-            v2 = self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1, alpha, beta)
+            v2 = self.min_value(gameState.generateSuccessor(agentIndex, action), depth -1, agentList, alpha, beta)
             if verbose: print(f"v2: {v2} at depth: {depth}: for agent: {agentIndex} for action: {action}")
             if v2 > v:
                 v = v2
@@ -199,26 +201,26 @@ class Q2_Agent(Agent):
                 return v
         return v
 
+    def min_value(self, gameState, depth, agents, alpha, beta, verbose=False):
+        if depth == 0 or gameState.isWin() or gameState.isLose():
+            return self.evaluationFunction(gameState)
 
-    def min_value(self, gameState, depth, agentIndex, alpha, beta, verbose = False):
-        ghostDistance = gameState.getGhostPosition(agentIndex)
-
-        if depth<0 or gameState.isWin() or gameState.isLose():
-            score = self.evaluationFunction(gameState)
-            if verbose: print(f"score: {score} at depth: {depth} for agent: {agentIndex}")
-            return score
         v = float('inf')
-        for action in gameState.getLegalActions(agentIndex):
-            if agentIndex == gameState.getNumAgents() - 1:
-                v2 = self.max_value(gameState.generateSuccessor(agentIndex, action), depth - 1, 0, alpha, beta)
-            else:
-                v2 = self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1, alpha, beta)
-            if verbose: print(f"v2: {v2} at depth: {depth} for agent: {agentIndex} for action: {action}")
-            if v2 < v:
-                v = v2
-                beta = min(beta, v)
-            if v <= alpha:
-                return v
+
+        # Loop through all the agents (ghosts) that are nearby
+        for agentIndex in agents:
+            for action in gameState.getLegalActions(agentIndex):
+                successor = gameState.generateSuccessor(agentIndex, action)
+                # If this is the last agent (last ghost), call max_value for Pac-Man's next turn
+                v2 = self.max_value(successor, depth - 1, 0, agents,alpha, beta)
+                if verbose:
+                    print(f"v2: {v2} at depth: {depth} for agent: {agentIndex} for action: {action}")
+                if v2 < v:
+                    v = v2
+                    beta = min(beta, v)
+                if v <= alpha:
+                    return v
+
 
         return v
 
