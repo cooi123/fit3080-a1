@@ -96,6 +96,23 @@ def findFoodBFS(currentGameState):
                 openList.push(((nextx, nexty), 1))
     return 9999
 
+def findShortestPathAstar(currentGameState):
+    pacmanPos = currentGameState.getPacmanPosition()
+    closedList = set()
+    openList = util.PriorityQueue()
+    openList.push((pacmanPos, 0, []), 0)
+    while not openList.isEmpty():
+        currentPos, distance, path = openList.pop()
+        if currentGameState.hasFood(*currentPos):
+            return path
+        closedList.add(currentPos)
+        for action in [Directions.NORTH, Directions.SOUTH, Directions.EAST, Directions.WEST]:
+            x, y = currentPos
+            dx, dy = Actions.directionToVector(action)
+            nextx, nexty = int(x + dx), int(y + dy)
+            if not currentGameState.hasWall(nextx, nexty) and (nextx, nexty) not in closedList:
+                openList.push(((nextx, nexty), 1, path + [action]), 1)
+    return 9999
 def findClosestObjectBFS(currentGameState, objPos):
     pacmanPos = currentGameState.getPacmanPosition()
     closedList = set()
@@ -151,10 +168,7 @@ class Q2_Agent(Agent):
         """
         logger = logging.getLogger('root')
         logger.info('MinimaxAgent')
-        n= gameState.getNumAgents()
-        if n>3:
-            self.depth = 1
-        return self.minimax(gameState,3, 0)
+        return self.minimax(gameState,self.depth, 0)
 
     def minimax(self, gameState, depth, agentIndex,verbose = False):
         legalActions = gameState.getLegalActions(agentIndex)
@@ -163,7 +177,11 @@ class Q2_Agent(Agent):
         alpha = float('-inf')
         beta = float('inf')
         optimalActions = []
-        closeByGhosts = [i for i in range(1, gameState.getNumAgents()) if manhattanDistance(gameState.getGhostPosition(i), gameState.getPacmanPosition()) < 5]
+        closeByGhosts = [i for i in range(1, gameState.getNumAgents()) if gameState.getGhostState(i).scaredTimer == 0 and manhattanDistance(gameState.getPacmanPosition(), gameState.getGhostPosition(i)) < 3]
+        scaredGhosts = [i for i in range(1, gameState.getNumAgents()) if gameState.getGhostState(i).scaredTimer > 0 ]
+        if len(closeByGhosts) == 0:
+            actions = findShortestPathAstar(gameState)
+            return actions[0]
         for action in legalActions:
             # print(f"alpha: {alpha}, beta: {beta}")
 
