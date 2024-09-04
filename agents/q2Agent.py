@@ -27,31 +27,95 @@ def foodEvaluationFunction(currentGameState):
     """
 
     agentNum = currentGameState.getNumAgents()
-    foodList = currentGameState.getFood().asList()
-    pacmanPos = currentGameState.getPacmanPosition()
-    ghotsPos = {i: currentGameState.getGhostPosition(i) for i in range(1, agentNum)}
+    ghotsPos = [(int(currentGameState.getGhostPosition(i)[0]),int(currentGameState.getGhostPosition(i)[1])) for i in range(1, agentNum)  if currentGameState.getGhostState(i).scaredTimer == 0]
     score = currentGameState.getScore()
     capsuleList = currentGameState.getCapsules()
+    scaredGhostPos = [(int(currentGameState.getGhostPosition(i)[0]),int(currentGameState.getGhostPosition(i)[1])) for i in range(1, agentNum) if currentGameState.getGhostState(i).scaredTimer > 0]
+    foods = currentGameState.getFood().asList()
+    #find the closest food, the smaller the better
+    # closestFood = findFoodBFS(currentGameState)
+    closestFood = min([manhattanDistance(currentGameState.getPacmanPosition(), food) for food in currentGameState.getFood().asList()]+[999])
+    #distnace of the closest ghost, the bigger the better
+    # closestGhost = findClosestObjectBFS(currentGameState, ghotsPos)
+    closestGhost = min([manhattanDistance(currentGameState.getPacmanPosition(), ghost) for ghost in ghotsPos] + [9999])
 
-    distanceToFood = [manhattanDistance(pacmanPos, food) for food in foodList]
-    distanceToCapsule = [manhattanDistance(pacmanPos, capsule) for capsule in capsuleList]
-    distanceToGhost = [manhattanDistance(pacmanPos, ghost) for ghost in ghotsPos.values()]
+    # closestCapsule = findClosestObjectBFS(currentGameState, capsuleList)
+    closestCapsule = min([manhattanDistance(currentGameState.getPacmanPosition(), capsule) for capsule in capsuleList] + [9999])
 
-    foodScore = sum(1/distance if distance > 0 else 1 for distance in distanceToFood) if distanceToFood else 1
+    # closestScaredGhost = findClosestObjectBFS(currentGameState, scaredGhostPos)
+    closestScaredGhost = min([manhattanDistance(currentGameState.getPacmanPosition(), ghost) for ghost in scaredGhostPos] + [9999])
+    print(
+        f"closestFood: {closestFood}, closestGhost: {closestGhost}, closestCapsule: {closestCapsule}, closestScaredGhost: {closestScaredGhost}")
 
-    scaredGhosts = [i for i in range(1, agentNum )if currentGameState.getGhostState(i).scaredTimer > 0]
+    FOOD_CONSTANT = 10      # Reward for food
+    CAPSULE_CONSTANT = 50   # Reward for capsules
+    GHOST_PENALTY = -200    # Penalty for nearby ghosts
+    SCARED_GHOST_BONUS = 100  # Bonus for chasing scared ghosts
+    GHOST_DANGER_DISTANCE = 2  # Distance threshold for ghost dange
+    FOOD_REMAINING_CONSTANT = 5
+    # 1. Prioritize chasing the closest scared ghost if a capsule was eaten
+    if closestScaredGhost < 9999:
+        # If ghosts are scared, prioritize chasing the closest scared ghost
+        print("Scared ghost")
+        return score + SCARED_GHOST_BONUS - closestScaredGhost
 
-    distanceToScaredGhosts = [manhattanDistance(pacmanPos, ghotsPos[ghost]) for ghost in scaredGhosts] if scaredGhosts else []
-    totalDistanceToGhost = sum(distanceToGhost) if distanceToGhost and sum(distanceToGhost)>0 else 1
-    totalDistanceToScaredGhosts = sum(distanceToScaredGhosts) if distanceToScaredGhosts else 1
+    if closestGhost < GHOST_DANGER_DISTANCE:
+        # If a ghost is nearby and a capsule is also close, prioritize the capsule
+        if closestCapsule < GHOST_DANGER_DISTANCE:
+            print("Capsule")
+            return score + CAPSULE_CONSTANT - closestCapsule
+        else:
+            # If ghost is close and no capsule, apply ghost penalty
+            print("Ghost")
+            return score + GHOST_PENALTY
+    if len(foods) <FOOD_REMAINING_CONSTANT:
+        print("Food")
+        return score + FOOD_CONSTANT
+    if closestGhost >= GHOST_DANGER_DISTANCE:
+        print("Food")
+        return score + FOOD_CONSTANT - closestFood
 
-    if min(distanceToGhost) < 5:
-        if distanceToCapsule:
-            # Prioritize eating capsules if close and ghosts are nearby
-            return score + foodScore + 1 / totalDistanceToGhost + 5 * 1 / totalDistanceToScaredGhosts + 10 * 1 / min(
-                distanceToCapsule)
+    return score
 
-    return score + foodScore + 1 / totalDistanceToGhost + 5 * 1 / totalDistanceToScaredGhosts
+def findFoodBFS(currentGameState):
+    pacmanPos = currentGameState.getPacmanPosition()
+    closedList = set()
+    openList = util.Queue()
+    openList.push((pacmanPos, 0))
+    while not openList.isEmpty():
+        currentPos, distance = openList.pop()
+
+        if currentGameState.hasFood(*currentPos):
+            return distance
+        closedList.add(currentPos)
+        for action in [Directions.NORTH, Directions.SOUTH, Directions.EAST, Directions.WEST]:
+            x, y = currentPos
+            dx, dy = Actions.directionToVector(action)
+            nextx, nexty = int(x + dx), int(y + dy)
+            if not currentGameState.hasWall(nextx, nexty) and (nextx, nexty) not in closedList:
+                openList.push(((nextx, nexty), 1))
+    return 9999
+
+def findClosestObjectBFS(currentGameState, objPos):
+    pacmanPos = currentGameState.getPacmanPosition()
+    print(objPos)
+    closedList = set()
+    openList = util.Queue()
+    openList.push((pacmanPos, 0))
+    while not openList.isEmpty():
+        currentPos, distance = openList.pop()
+        if currentPos in objPos:
+            return distance
+        closedList.add(currentPos)
+        for action in [Directions.NORTH, Directions.SOUTH, Directions.EAST, Directions.WEST]:
+            x, y = currentPos
+            dx, dy = Actions.directionToVector(action)
+            nextx, nexty = int(x + dx), int(y + dy)
+            if not currentGameState.hasWall(nextx, nexty) and (nextx, nexty) not in closedList:
+                openList.push(((nextx, nexty), 1))
+    return 9999
+
+
 
 
 class Q2_Agent(Agent):
@@ -60,6 +124,7 @@ class Q2_Agent(Agent):
         self.index = 0 # Pacman is always agent index 0
         self.evaluationFunction = util.lookup(evalFn, globals())
         self.depth = int(depth)
+
 
     def tieBreaker(self, optimalActions, gameState):
         #go for the food
@@ -87,6 +152,7 @@ class Q2_Agent(Agent):
         """
         logger = logging.getLogger('root')
         logger.info('MinimaxAgent')
+        n= gameState.getNumAgents()
         return self.minimax(gameState,self.depth, 0)
 
     def minimax(self, gameState, depth, agentIndex,verbose = False):
@@ -145,8 +211,6 @@ class Q2_Agent(Agent):
             if agentIndex == gameState.getNumAgents() - 1:
                 v2 = self.max_value(gameState.generateSuccessor(agentIndex, action), depth - 1, 0, alpha, beta)
             else:
-                if manhattanDistance(ghostDistance, gameState.getPacmanPosition()) > 10:
-                    return self.evaluationFunction(gameState)
                 v2 = self.min_value(gameState.generateSuccessor(agentIndex, action), depth, agentIndex + 1, alpha, beta)
             if verbose: print(f"v2: {v2} at depth: {depth} for agent: {agentIndex} for action: {action}")
             if v2 < v:
@@ -156,6 +220,7 @@ class Q2_Agent(Agent):
                 return v
 
         return v
+
 
 
 
