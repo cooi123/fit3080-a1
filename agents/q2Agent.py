@@ -51,11 +51,10 @@ def foodEvaluationFunction(currentGameState):
     CAPSULE_CONSTANT = 50   # Reward for capsules
     GHOST_PENALTY = -200    # Penalty for nearby ghosts
     SCARED_GHOST_BONUS = 100  # Bonus for chasing scared ghosts
-    GHOST_DANGER_DISTANCE = 2  # Distance threshold for ghost dange
+    GHOST_DANGER_DISTANCE = agentNum
     FOOD_REMAINING_CONSTANT = 5
     # 1. Prioritize chasing the closest scared ghost if a capsule was eaten
     if closestScaredGhost < 9999:
-        # If ghosts are scared, prioritize chasing the closest scared ghost
         print("Scared ghost")
         return score + SCARED_GHOST_BONUS - closestScaredGhost
 
@@ -69,7 +68,7 @@ def foodEvaluationFunction(currentGameState):
             print("Ghost")
             return score + GHOST_PENALTY
     if len(foods) <FOOD_REMAINING_CONSTANT:
-        print("Food")
+        print("Remaining Food")
         return score + FOOD_CONSTANT
     if closestGhost >= GHOST_DANGER_DISTANCE:
         print("Food")
@@ -153,6 +152,8 @@ class Q2_Agent(Agent):
         logger = logging.getLogger('root')
         logger.info('MinimaxAgent')
         n= gameState.getNumAgents()
+        if n>4:
+            self.depth = 1
         return self.minimax(gameState,self.depth, 0)
 
     def minimax(self, gameState, depth, agentIndex,verbose = False):
