@@ -1,6 +1,6 @@
 import logging
 import random
-
+import time
 import util
 from game import Actions, Agent, Directions
 from logs.search_logger import log_function
@@ -171,6 +171,7 @@ class Q2_Agent(Agent):
         """
         logger = logging.getLogger('root')
         logger.info('MinimaxAgent')
+        time.sleep(30)
         return self.minimax(gameState,self.depth, 0)
 
     def minimax(self, gameState, depth, agentIndex,verbose = False):
@@ -180,7 +181,7 @@ class Q2_Agent(Agent):
         alpha = float('-inf')
         beta = float('inf')
         optimalActions = []
-        closeByGhosts = [i for i in range(1, gameState.getNumAgents()) if gameState.getGhostState(i).scaredTimer == 0 and manhattanDistance(gameState.getPacmanPosition(), gameState.getGhostPosition(i)) < 7]
+        closeByGhosts = [i for i in range(1, gameState.getNumAgents()) if gameState.getGhostState(i).scaredTimer == 0 and manhattanDistance(gameState.getPacmanPosition(), gameState.getGhostPosition(i)) < 20]
         scaredGhosts = [i for i in range(1, gameState.getNumAgents()) if gameState.getGhostState(i).scaredTimer > 0 ]
         if len(closeByGhosts) == 0:
             actions = findShortestPathAstar(gameState)
