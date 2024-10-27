@@ -108,11 +108,24 @@ class Q1Agent(ValueEstimationAgent):
             #-------------------#
             
             # VALUE ITERATION STARTS HERE
+            for i in range(self.iterations):
 
+                for state in self.MDP.getStates():
+                    for action in self.MDP.getPossibleActions(state):
+                        q_value = 0
+                        for next_state, prob in self.MDP.getTransitionStatesAndProbs(state, action):
+                            reward = self.MDP.getReward(state, action, next_state)
+                            q_value += prob * (reward + self.discount * self.values[next_state[0], next_state[1]])
+                        self.values[state[0], state[1]] = max(self.values[state[0], state[1]], q_value)
+                max_q = np.max(self.values)
+                delta = np.max(np.abs(self.values - max_q))
+                if delta < 1e-5:
+                    break
             # VALUE ITERATION ENDS HERE
             # Save the learnt values to a file for you if want to inspect them
             if self.save_values_after_training:
                 print("here")
+                print(self.values)
                 np.savetxt(f"./models/Q1/{gameState.data.layout.layoutFileName[:-4]}.model", self.values,
                         header=f"{{'discount': {self.discount}, 'iterations': {self.iterations}}}")
 
@@ -122,7 +135,11 @@ class Q1Agent(ValueEstimationAgent):
         value function stored in self.values.
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        q_value = 0
+        for next_state, prob in self.MDP.getTransitionStatesAndProbs(state, action):
+            reward = self.MDP.getReward(state, action, next_state)
+            q_value+= prob * (reward + self.discount * self.values[next_state[0], next_state[1]])
+        return q_value
 
     def computePolicyFromValues(self, state: tuple):
         """
@@ -133,4 +150,12 @@ class Q1Agent(ValueEstimationAgent):
         """
 
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        best_action = None
+        best_q = -math.inf
+        print(self.MDP.getPossibleActions(state))
+        for action in self.MDP.getPossibleActions(state):
+            q = self.computeQValueFromValues(state, action)
+            if q > best_q:
+                best_q = q
+                best_action = action
+        return best_action
