@@ -109,7 +109,7 @@ class Q2Agent(ReinforcementAgent):
                 width, height, depth = self.Q_values.shape
                 flattenedQ = self.Q_values.reshape((width*depth, height))
                 np.savetxt(f"./models/Q2/{state.data.layout.layoutFileName[:-4]}.model", flattenedQ,
-                        header=f"{{'gamma':{self.discount}, 'num_training':{self.numTraining}, 'epsilon':{self.epsilon_to_write}, 'alpha':{self.alpha_to_write}}}")
+                        header=f"{{'gamma':{self.discount}, 'num_training':{self.numTraining}, 'epsilon':{self.epsilon_to_write}, 'alpha':{self.alpha_to_write}}}", fmt="%8.2f")
 
         # set epsilon to 0 for testing
         if self.isInTesting():
@@ -138,7 +138,7 @@ class Q2Agent(ReinforcementAgent):
     def getValue(self, state: GameState):
         return self.computeValueFromQValues(state)
     
-    def getLegalActions(self, game_state: GameState):
+    def  getLegalActions(self, game_state: GameState):
         """
         Gets the  the method from the base clase because 
         """
@@ -170,7 +170,8 @@ class Q2Agent(ReinforcementAgent):
           or the Q node value otherwise
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        return self.Q_values[state[0], state[1], self.getActionIndex(action)]
+
 
     def computeValueFromQValues(self, state: GameState):
         """
@@ -184,7 +185,11 @@ class Q2Agent(ReinforcementAgent):
         """
 
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        if not self.getLegalActions(state):
+            return 0.0
+        current_state = state.getPacmanPosition()
+
+        return max([self.getQValue(current_state, action) for action in self.getLegalActions(state)])
 
 
     def computeActionFromQValues(self, state: GameState):
@@ -195,7 +200,18 @@ class Q2Agent(ReinforcementAgent):
           HINT: This function should be a strict max over the Q values, not an epsilon greedy
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+
+        if not self.getLegalActions(state):
+            return None
+        current_state = state.getPacmanPosition()
+        best_action = None
+        best_q_value = float('-inf')
+        for action in self.getLegalActions(state):
+            q_value = self.getQValue(current_state, action)
+            if q_value > best_q_value:
+                best_q_value = q_value
+                best_action = action
+        return best_action
        
 
     def epsilonGreedyActionSelection(self, state: GameState):
@@ -211,7 +227,14 @@ class Q2Agent(ReinforcementAgent):
         HINT: You might want to use self.getLegalActions(state)
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        if not self.getLegalActions(state):
+            return None
+        if util.flipCoin(self.epsilon):
+            return random.choice(self.getLegalActions(state))
+        else:
+            return self.computeActionFromQValues(state)
+
+
         
 
     def update(self, state: GameState, action, nextState: GameState, reward):
@@ -224,5 +247,12 @@ class Q2Agent(ReinforcementAgent):
           it will be called on your behalf
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        action_index = self.getActionIndex(action)
+        current_state_x, current_state_y = state.getPacmanPosition()
+        next_max_q_value = self.computeValueFromQValues(nextState)
+        old_q_value = self.getQValue((current_state_x,current_state_y), action)
+        new_q_value = (1-self.alpha) * old_q_value + self.alpha * (reward + self.discount * next_max_q_value)
+        self.Q_values[current_state_x, current_state_y, action_index] = new_q_value
+
+
 
