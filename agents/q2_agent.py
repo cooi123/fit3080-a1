@@ -109,7 +109,7 @@ class Q2Agent(ReinforcementAgent):
                 width, height, depth = self.Q_values.shape
                 flattenedQ = self.Q_values.reshape((width*depth, height))
                 np.savetxt(f"./models/Q2/{state.data.layout.layoutFileName[:-4]}.model", flattenedQ,
-                        header=f"{{'gamma':{self.discount}, 'num_training':{self.numTraining}, 'epsilon':{self.epsilon_to_write}, 'alpha':{self.alpha_to_write}}}", fmt="%8.2f")
+                        header=f"{{'gamma':{self.discount}, 'num_training':{self.numTraining}, 'epsilon':{self.epsilon_to_write}, 'alpha':{self.alpha_to_write}}}")
 
         # set epsilon to 0 for testing
         if self.isInTesting():
@@ -138,7 +138,7 @@ class Q2Agent(ReinforcementAgent):
     def getValue(self, state: GameState):
         return self.computeValueFromQValues(state)
     
-    def  getLegalActions(self, game_state: GameState):
+    def getLegalActions(self, game_state: GameState):
         """
         Gets the  the method from the base clase because 
         """
