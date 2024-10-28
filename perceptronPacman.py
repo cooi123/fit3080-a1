@@ -70,12 +70,30 @@ class PerceptronPacman:
         THE FEATURE VECTOR WILL HAVE AN ENTRY FOR BIAS ALREADY AT INDEX 0.
         """
         # filter the data to only include your chosen features. We might not need to do this if we're working with training data that has already been filtered.
-        if len(feature_vector) > len(self.features_to_use):
-            vector_to_classify = feature_vector[self.features_to_use]
-        else:
-            vector_to_classify = feature_vector
+        ## check shape, if its whole row
 
-        output = np.dot(self.weights, vector_to_classify)
+        if feature_vector.ndim == 1:
+            # Single vector case (1D array)
+            vector_to_classify = feature_vector[self.features_to_use] if len(feature_vector) > len(
+                self.features_to_use) else feature_vector
+
+            # Calculate output with bias and weights for a single vector
+            output = np.dot(vector_to_classify, self.weights) + self.weights[0]
+
+        elif feature_vector.ndim == 2:
+            # Matrix case (2D array)
+            # Check if we need to select specific features
+            if feature_vector.shape[1] > len(self.features_to_use):
+                vector_to_classify = feature_vector[:, self.features_to_use]
+            else:
+                vector_to_classify = feature_vector
+
+            # Calculate output with bias for each row in the matrix
+            output = np.dot(vector_to_classify, self.weights) + self.weights[0]
+        else:
+            raise ValueError("Input feature_vector should be either a 1D or 2D numpy array.")
+
+        # Apply activation function to the output
         return self.activationOutput(output)
 
 
@@ -119,10 +137,15 @@ class PerceptronPacman:
         # filter the data to only include your chosen features
         X_eval = data[:, self.features_to_use]
 
-        #binary log loss
-        predictions = np.array([self.predict(x) for x in data])
+        # #mse
+        predictions = self.predict(X_eval)
+        mse = np.mean((labels - predictions) ** 2)
+        # return loss
+
+        # #binary log loss
+        predictions = self.predict(X_eval)
         loss = -np.mean(labels * np.log(predictions + 1e-9) + (1 - labels) * np.log(1 - predictions + 1e-9))
-        return loss
+        return {"log loss": loss, "mse": mse}
 
     def train(self, trainingData, trainingLabels, validationData, validationLabels):
         """
@@ -140,20 +163,38 @@ class PerceptronPacman:
         # filter the data to only include your chosen features. Use the validation data however you like.
         X_train = trainingData[:, self.features_to_use]
         X_validate = validationData[:, self.features_to_use]
+        N,m = X_train.shape
+        threshold = 1e-5
+        previous_loss = float('inf')  # Initialize with a very large loss
+        mse_history = []  # List to store MSE at each iteration
+        log_loss_history = []  # List to store log loss at each iteration
 
-        for _ in range(self.max_iterations):
-            for i in range(len(trainingData)):
-                feature_vector = X_train[i]
-                label = trainingLabels[i]
-                prediction = self.predict(feature_vector)
-                error = label - prediction
-                update = self.learning_rate * error * self.sigmoid_derivative(prediction)
-                self.weights += update * feature_vector
+        for i in range(self.max_iterations):
+            predictions = self.predict(X_train)
+            errors =  predictions - trainingLabels
+            sigmoid_derivative = self.sigmoid_derivative(predictions)
 
-            # print the loss on the training data and the validation data after each iteration
-            train_loss = self.evaluate(trainingData, trainingLabels)
-            validation_loss = self.evaluate(validationData, validationLabels)
-            print(f"Training loss: {train_loss}, Validation loss: {validation_loss}")
+
+            dw = (2 / N) * np.dot(X_train.T, errors * sigmoid_derivative)  # Gradient with respect to weights
+            db = (2 / N) * np.sum(errors * sigmoid_derivative)  # Gradient with respect to bias
+
+            dw[0]=0
+            # Update weights and bias using gradient descent
+            self.weights -= self.learning_rate * dw
+            self.weights[0] -= self.learning_rate  * db
+
+            train_loss = self.evaluate(X_train, trainingLabels)
+            validation_loss = self.evaluate(X_validate, validationLabels)
+            print("Training loss: ", train_loss )
+            print("Validation loss: ", validation_loss)
+            log_loss_history.append(train_loss["log loss"])
+            mse_history.append(train_loss["mse"])
+            ### check for convergence
+            if abs(previous_loss - validation_loss["log loss"]) < threshold:
+                print("Converged at iteration: ", i)
+                break
+            previous_loss = validation_loss["log loss"]
+        return self.weights, log_loss_history, mse_history
 
     def save_weights(self, weights_path):
         """
