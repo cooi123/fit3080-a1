@@ -59,7 +59,8 @@ class PerceptronPacman:
         # a list of the indices for the features that should be used. We always include 0 for the bias term.
         self.features_to_use = [0] + [feature_name_to_idx[feature_name] for feature_name in feature_names_to_use]
 
-        "*** YOUR CODE HERE ***"
+        #randomly initialize weights keep bias term at 1
+        self.weights = np.random.rand(len(self.features_to_use))
 
 
     def predict(self, feature_vector):
@@ -74,8 +75,8 @@ class PerceptronPacman:
         else:
             vector_to_classify = feature_vector
 
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        output = np.dot(self.weights, vector_to_classify)
+        return self.activationOutput(output)
 
 
     def activationHidden(self, x):
@@ -90,9 +91,14 @@ class PerceptronPacman:
         """
         Implement your chosen activation function for the output here.
         """
+        return self.sigmoid(x)
 
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+    def sigmoid(self, x):
+        return 1 / (1 + np.exp(-x))
+
+    def sigmoid_derivative(self, x):
+        return x*(1-x)
+        # return self.sigmoid(x) * (1 - self.sigmoid(x))
 
     def evaluate(self, data, labels):
         """
@@ -113,9 +119,10 @@ class PerceptronPacman:
         # filter the data to only include your chosen features
         X_eval = data[:, self.features_to_use]
 
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
-
+        #binary log loss
+        predictions = np.array([self.predict(x) for x in data])
+        loss = -np.mean(labels * np.log(predictions + 1e-9) + (1 - labels) * np.log(1 - predictions + 1e-9))
+        return loss
 
     def train(self, trainingData, trainingLabels, validationData, validationLabels):
         """
@@ -134,16 +141,26 @@ class PerceptronPacman:
         X_train = trainingData[:, self.features_to_use]
         X_validate = validationData[:, self.features_to_use]
 
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        for _ in range(self.max_iterations):
+            for i in range(len(trainingData)):
+                feature_vector = X_train[i]
+                label = trainingLabels[i]
+                prediction = self.predict(feature_vector)
+                error = label - prediction
+                update = self.learning_rate * error * self.sigmoid_derivative(prediction)
+                self.weights += update * feature_vector
+
+            # print the loss on the training data and the validation data after each iteration
+            train_loss = self.evaluate(trainingData, trainingLabels)
+            validation_loss = self.evaluate(validationData, validationLabels)
+            print(f"Training loss: {train_loss}, Validation loss: {validation_loss}")
 
     def save_weights(self, weights_path):
         """
         Saves your weights to a .model file. You're free to format this however you like.
         For example with a single layer perceptron you could just save a single line with all the weights.
         """
-        "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        np.savetxt(weights_path, self.weights)
 
     def load_weights(self, weights_path):
         """
@@ -151,4 +168,4 @@ class PerceptronPacman:
         Whatever you do here should work with the formatting of your save_weights function.
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        self.weights = np.loadtxt(weights_path)
