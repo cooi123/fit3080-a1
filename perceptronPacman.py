@@ -21,11 +21,32 @@ import numpy as np
 from featureExtractors import FEATURE_NAMES
 
 PRINT = True
+ALL = [
+            'closestFood',
+            'closestFoodNow',
+            'closestGhost',
+            'closestGhostNow',
+            'closestScaredGhost',
+            'closestScaredGhostNow',
+            'eatenByGhost',
+            'eatsCapsule',
+            'eatsFood',
+            "foodCount",
+            'foodWithinFiveSpaces',
+            'foodWithinNineSpaces',
+            'foodWithinThreeSpaces',
+            'furthestFood',
+            'numberAvailableActions',
+            "ratioCapsuleDistance",
+            "ratioFoodDistance",
+            "ratioGhostDistance",
+            "ratioScaredGhostDistance"
+            ]
 
 
 class PerceptronPacman:
 
-    def __init__(self, num_train_iterations=20, learning_rate=1):
+    def __init__(self, num_train_iterations=20, learning_rate=1, feature_names=ALL, activation_function="sigmoid"):
 
         self.max_iterations = num_train_iterations
         self.learning_rate = learning_rate
@@ -74,10 +95,13 @@ class PerceptronPacman:
         feature_name_to_idx = dict(zip(FEATURE_NAMES, np.arange(1, len(FEATURE_NAMES) + 1)))
 
         # a list of the indices for the features that should be used. We always include 0 for the bias term.
-        self.features_to_use = [0] + [feature_name_to_idx[feature_name] for feature_name in feature_names_to_use_prune]
+        self.features_to_use = [0] + [feature_name_to_idx[feature_name] for feature_name in feature_names]
 
         #randomly initialize weights keep bias term at 1
         self.weights = np.random.rand(len(self.features_to_use))
+
+        self.activation_function = activation_function
+
 
 
     def predict(self, feature_vector):
@@ -125,7 +149,12 @@ class PerceptronPacman:
         """
         Implement your chosen activation function for the output here.
         """
-        return self.relu(x)
+        if self.activation_function == "sigmoid":
+            return self.sigmoid(x)
+        elif self.activation_function == "relu":
+            return self.relu(x)
+        elif self.activation_function == "tanh":
+            return self.tanh(x)
 
     def sigmoid(self, x):
         return 1 / (1 + np.exp(-x))
@@ -138,6 +167,12 @@ class PerceptronPacman:
 
     def relu_derivative(self, x):
         return np.where(x > 0, 1, 0)
+
+    def tanh(self, x):
+        return np.tanh(x)
+
+    def tanh_derivative(self, x):
+        return 1 - np.tanh(x) ** 2
 
     def evaluate(self, data, labels):
         """
@@ -161,10 +196,16 @@ class PerceptronPacman:
         # #mse
         predictions = self.predict(X_eval)
         mse = np.mean((labels - predictions) ** 2)
-        # return loss
+        loss = None
+        if self.activation_function == "sigmoid":
+            # log loss
+            loss = -np.mean(labels * np.log(predictions + 1e-9) + (1 - labels) * np.log(1 - predictions + 1e-9))
+        elif self.activation_function == "relu":
+            loss = np.mean(np.maximum(0, -labels * predictions + labels - 1 + predictions))
+        elif self.activation_function == "tanh":
+            loss = np.mean((labels - predictions) ** 2)
 
-        # loss = -np.mean(labels * np.log(predictions + 1e-9) + (1 - labels) * np.log(1 - predictions + 1e-9))
-        return {"log loss": mse, "mse": mse}
+        return {"log loss": loss, "mse": mse}
 
     def train(self, trainingData, trainingLabels, validationData, validationLabels):
         """
@@ -191,8 +232,16 @@ class PerceptronPacman:
         for i in range(self.max_iterations):
             predictions = self.predict(X_train)
             errors =  predictions - trainingLabels
-            # d_values = self.sigmoid_derivative(predictions)
-            d_values = self.relu_derivative(predictions)
+            d_values= None
+            if self.activation_function == "sigmoid":
+
+                d_values = self.sigmoid_derivative(predictions)
+            elif self.activation_function == "relu":
+                d_values = self.relu_derivative(predictions)
+            elif self.activation_function == "tanh":
+                d_values = self.tanh_derivative(predictions)
+
+
             dw = (1/N) * np.dot(X_train.T, errors * d_values)  # Gradient with respect to weights
             db = (1/N) * np.sum(errors * d_values)
 
@@ -227,13 +276,22 @@ class PerceptronPacman:
         Saves your weights to a .model file. You're free to format this however you like.
         For example with a single layer perceptron you could just save a single line with all the weights.
         """
-        np.savetxt(weights_path, self.weights)
+        metadata = f"{{'learning_rate': {self.learning_rate}, 'num_iterations': {self.max_iterations}, 'activation_function': '{self.activation_function}'}}"
+        np.savetxt(weights_path, self.weights, header = metadata)
 
     def load_weights(self, weights_path):
         """
         Loads your weights from a .model file. 
         Whatever you do here should work with the formatting of your save_weights function.
         """
-        "*** YOUR CODE HERE ***"
+        #get metadata
+        with open(weights_path, "r") as f:
+            metadata = f.readline().strip()
+        metadata = eval(metadata.replace('#', '').strip())
+        print(metadata)
+        self.learning_rate = metadata["learning_rate"]
+        self.max_iterations = metadata["num_iterations"]
+        self.activation_function = metadata["activation_function"]
+        #load weights
         self.weights = np.loadtxt(weights_path)
 
