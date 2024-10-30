@@ -125,7 +125,7 @@ class PerceptronPacman:
         """
         Implement your chosen activation function for the output here.
         """
-        return self.sigmoid(x)
+        return self.relu(x)
 
     def sigmoid(self, x):
         return 1 / (1 + np.exp(-x))
@@ -163,8 +163,8 @@ class PerceptronPacman:
         mse = np.mean((labels - predictions) ** 2)
         # return loss
 
-        loss = -np.mean(labels * np.log(predictions + 1e-9) + (1 - labels) * np.log(1 - predictions + 1e-9))
-        return {"log loss": loss, "mse": mse}
+        # loss = -np.mean(labels * np.log(predictions + 1e-9) + (1 - labels) * np.log(1 - predictions + 1e-9))
+        return {"log loss": mse, "mse": mse}
 
     def train(self, trainingData, trainingLabels, validationData, validationLabels):
         """
@@ -191,15 +191,15 @@ class PerceptronPacman:
         for i in range(self.max_iterations):
             predictions = self.predict(X_train)
             errors =  predictions - trainingLabels
-            d_values = self.sigmoid_derivative(predictions)
-            # d_values = self.relu_derivative(predictions)
-            # dw = (1/N) * np.dot(X_train.T, errors * d_values)  # Gradient with respect to weights
-            # db = (1/N) * np.sum(errors * d_values)
+            # d_values = self.sigmoid_derivative(predictions)
+            d_values = self.relu_derivative(predictions)
+            dw = (1/N) * np.dot(X_train.T, errors * d_values)  # Gradient with respect to weights
+            db = (1/N) * np.sum(errors * d_values)
 
 
-            # sigmoid_derivative = self.sigmoid_derivative(predictions)
-            dw = (2 / N) * np.dot(X_train.T, errors * d_values)  # Gradient with respect to weights
-            db = (2 / N) * np.sum(errors * d_values)  # Gradient with respect to bias
+            # # sigmoid_derivative = self.sigmoid_derivative(predictions)
+            # dw = (2 / N) * np.dot(X_train.T, errors * d_values)  # Gradient with respect to weights
+            # db = (2 / N) * np.sum(errors * d_values)  # Gradient with respect to bias
 
             dw[0]=0
             # Update weights and bias using gradient descent
@@ -214,10 +214,10 @@ class PerceptronPacman:
             log_loss_history.append(train_loss["log loss"])
             mse_history.append(train_loss["mse"])
             ### check for convergence
-            if abs(previous_loss - validation_loss["log loss"]) < threshold:
-                print("Converged at iteration: ", i)
-                break
-            previous_loss = validation_loss["log loss"]
+            # if abs(previous_loss - validation_loss["log loss"]) < threshold:
+            #     print("Converged at iteration: ", i)
+            #     break
+            # previous_loss = validation_loss["log loss"]
         return self.weights, log_loss_history, mse_history
 
 
