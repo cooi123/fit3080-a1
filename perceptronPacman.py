@@ -52,12 +52,29 @@ class PerceptronPacman:
             "ratioGhostDistance",
             "ratioScaredGhostDistance"
             ]
+        feature_names_to_use_prune = [
+            "closestFoodNow",
+            "closestGhost",
+            "closestGhostNow",
+            "eatsCapsule",
+            "eatsFood",
+            "foodWithinFiveSpaces",
+            "foodWithinNineSpaces",
+            "foodWithinThreeSpaces",
+            "furthestFood",
+            "numberAvailableActions",
+            "ratioCapsuleDistance",
+            "ratioFoodDistance",
+            "ratioGhostDistance",
+            "ratioScaredGhostDistance",
+
+        ]
         
         # we start our indexing from 1 because the bias term is at index 0 in the data set
         feature_name_to_idx = dict(zip(FEATURE_NAMES, np.arange(1, len(FEATURE_NAMES) + 1)))
 
         # a list of the indices for the features that should be used. We always include 0 for the bias term.
-        self.features_to_use = [0] + [feature_name_to_idx[feature_name] for feature_name in feature_names_to_use]
+        self.features_to_use = [0] + [feature_name_to_idx[feature_name] for feature_name in feature_names_to_use_prune]
 
         #randomly initialize weights keep bias term at 1
         self.weights = np.random.rand(len(self.features_to_use))
@@ -78,7 +95,7 @@ class PerceptronPacman:
                 self.features_to_use) else feature_vector
 
             # Calculate output with bias and weights for a single vector
-            output = np.dot(vector_to_classify, self.weights) + self.weights[0]
+            output = np.dot(vector_to_classify, self.weights)
 
         elif feature_vector.ndim == 2:
             # Matrix case (2D array)
@@ -89,7 +106,7 @@ class PerceptronPacman:
                 vector_to_classify = feature_vector
 
             # Calculate output with bias for each row in the matrix
-            output = np.dot(vector_to_classify, self.weights) + self.weights[0]
+            output = np.dot(vector_to_classify, self.weights)
         else:
             raise ValueError("Input feature_vector should be either a 1D or 2D numpy array.")
 
@@ -103,8 +120,7 @@ class PerceptronPacman:
         """
 
         "*** YOUR CODE HERE ***"
-        pass
-
+        return self.sigmoid(x)
     def activationOutput(self, x):
         """
         Implement your chosen activation function for the output here.
@@ -116,7 +132,12 @@ class PerceptronPacman:
 
     def sigmoid_derivative(self, x):
         return x*(1-x)
-        # return self.sigmoid(x) * (1 - self.sigmoid(x))
+
+    def relu(self, x):
+        return np.maximum(0, x)
+
+    def relu_derivative(self, x):
+        return np.where(x > 0, 1, 0)
 
     def evaluate(self, data, labels):
         """
@@ -142,8 +163,6 @@ class PerceptronPacman:
         mse = np.mean((labels - predictions) ** 2)
         # return loss
 
-        # #binary log loss
-        predictions = self.predict(X_eval)
         loss = -np.mean(labels * np.log(predictions + 1e-9) + (1 - labels) * np.log(1 - predictions + 1e-9))
         return {"log loss": loss, "mse": mse}
 
@@ -172,21 +191,26 @@ class PerceptronPacman:
         for i in range(self.max_iterations):
             predictions = self.predict(X_train)
             errors =  predictions - trainingLabels
-            sigmoid_derivative = self.sigmoid_derivative(predictions)
+            d_values = self.sigmoid_derivative(predictions)
+            # d_values = self.relu_derivative(predictions)
+            # dw = (1/N) * np.dot(X_train.T, errors * d_values)  # Gradient with respect to weights
+            # db = (1/N) * np.sum(errors * d_values)
 
 
-            dw = (2 / N) * np.dot(X_train.T, errors * sigmoid_derivative)  # Gradient with respect to weights
-            db = (2 / N) * np.sum(errors * sigmoid_derivative)  # Gradient with respect to bias
+            # sigmoid_derivative = self.sigmoid_derivative(predictions)
+            dw = (2 / N) * np.dot(X_train.T, errors * d_values)  # Gradient with respect to weights
+            db = (2 / N) * np.sum(errors * d_values)  # Gradient with respect to bias
 
             dw[0]=0
             # Update weights and bias using gradient descent
             self.weights -= self.learning_rate * dw
             self.weights[0] -= self.learning_rate  * db
 
-            train_loss = self.evaluate(X_train, trainingLabels)
-            validation_loss = self.evaluate(X_validate, validationLabels)
-            print("Training loss: ", train_loss )
-            print("Validation loss: ", validation_loss)
+            train_loss = self.evaluate(trainingData, trainingLabels)
+            validation_loss = self.evaluate(validationData, validationLabels)
+            if i % 10 == 0:
+                print(f"Iteration: {i} Train MSE: {train_loss['mse']} Validation loss: {validation_loss['mse']}")
+                print(f"Iteration: {i} Train loss: {train_loss['log loss']} Validation loss: {validation_loss['log loss']}")
             log_loss_history.append(train_loss["log loss"])
             mse_history.append(train_loss["mse"])
             ### check for convergence
@@ -195,6 +219,8 @@ class PerceptronPacman:
                 break
             previous_loss = validation_loss["log loss"]
         return self.weights, log_loss_history, mse_history
+
+
 
     def save_weights(self, weights_path):
         """
@@ -210,3 +236,4 @@ class PerceptronPacman:
         """
         "*** YOUR CODE HERE ***"
         self.weights = np.loadtxt(weights_path)
+
