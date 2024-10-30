@@ -1,11 +1,11 @@
 {
 "small": { 
-    "gamma": 0.5
+    "gamma": 1
     },
 "medium": {
-    "gamma": 0.5
+    "gamma": 1
     },
 "big": {
-    "gamma": 0.5
+    "gamma": 0.9
     }
 }
