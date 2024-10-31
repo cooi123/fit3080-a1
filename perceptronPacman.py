@@ -195,7 +195,6 @@ class PerceptronPacman:
 
         # #mse
         predictions = self.predict(X_eval)
-        mse = np.mean((labels - predictions) ** 2)
         loss = None
         if self.activation_function == "sigmoid":
             # log loss
@@ -205,8 +204,61 @@ class PerceptronPacman:
         elif self.activation_function == "tanh":
             loss = np.mean((labels - predictions) ** 2)
 
-        return {"log loss": loss, "mse": mse}
+        return loss
 
+    def mse(self, data, labels):
+        """
+        This function should take a data set and corresponding labels and compute the performance of the perceptron.
+        You might for example use accuracy for classification, but you can implement whatever performance measure
+        you think is suitable. You aren't evaluated what you choose here.
+        This function is just used for you to assess the performance of your training.
+
+        The data should be a 2D numpy array where each row is a feature vector
+
+        THE FEATURE VECTOR WILL HAVE AN ENTRY FOR BIAS ALREADY AT INDEX 0.
+
+        The labels should be a list of 1s and 0s, where the value at index i is the
+        corresponding label for the feature vector at index i in the appropriate data set. For example, labels[1]
+        is the label for the feature at data[1]
+        """
+
+        # filter the data to only include your chosen features
+        X_eval = data[:, self.features_to_use]
+
+        # #mse
+        predictions = self.predict(X_eval)
+        mse = np.mean((labels - predictions) ** 2)
+        return mse
+    def derivative(self, x):
+        if self.activation_function == "sigmoid":
+            return self.sigmoid_derivative(x)
+        elif self.activation_function == "relu":
+            return self.relu_derivative(x)
+        elif self.activation_function == "tanh":
+            return self.tanh_derivative(x)
+
+    def get_mini_batches(self, X, y, batch_size):
+        """
+        This function should take a data set and corresponding labels and return random minibatches
+        of the specified size. It should return a list of tuples, where the first element of the tuple is a minibatch
+        of feature vectors and the second element is a minibatch of labels.
+        """
+
+        # filter the data to only include your chosen features
+        X = X[:, self.features_to_use]
+
+        N, m = X.shape
+        mini_batches = []
+        # Shuffle the data
+        shuffled_indices = np.random.permutation(N)
+        X = X[shuffled_indices]
+        y = y[shuffled_indices]
+        for i in range(0, N, batch_size):
+            X_mini = X[i:i + batch_size]
+            y_mini = y[i:i + batch_size]
+            mini_batches.append((X_mini, y_mini))
+
+        return mini_batches
     def train(self, trainingData, trainingLabels, validationData, validationLabels):
         """
         This function should take training and validation data sets and train the perceptron
@@ -230,46 +282,39 @@ class PerceptronPacman:
         log_loss_history = []  # List to store log loss at each iteration
 
         for i in range(self.max_iterations):
-            predictions = self.predict(X_train)
-            errors =  predictions - trainingLabels
-            d_values= None
-            if self.activation_function == "sigmoid":
+            # Get mini-batches
+            loss = 0
+            row=0
+            for X_train_mini, y_train_mini in self.get_mini_batches(X_train, trainingLabels, N//5):
 
-                d_values = self.sigmoid_derivative(predictions)
-            elif self.activation_function == "relu":
-                d_values = self.relu_derivative(predictions)
-            elif self.activation_function == "tanh":
-                d_values = self.tanh_derivative(predictions)
+                row+=len(X_train_mini)
+                # Forward pass
+                predictions = self.predict(X_train_mini)
+                errors = predictions - y_train_mini
+                d_values = self.derivative(predictions)
 
+                # Calculate gradient
+                dw = (1 / N) * np.dot(X_train_mini.T, errors * d_values)
+                db = (1 / N) * np.sum(errors * d_values)
 
-            dw = (1/N) * np.dot(X_train.T, errors * d_values)  # Gradient with respect to weights
-            db = (1/N) * np.sum(errors * d_values)
+                dw[0]= db
+                # Update weights
+                self.weights -= self.learning_rate * dw
+                # Calculate loss
+                loss += self.evaluate(X_train_mini, y_train_mini)
 
+            loss /= 5
+            # log_loss_history.append(epoch_loss)
+            mse = self.mse(X_validate, validationLabels)
+            mse_history.append(mse)
+            if i %100 == 0:
+                print(f"Iteration {i}: Loss: {loss}, MSE Validation: {mse}")
+            #Early stopping
+            if abs(previous_loss - loss) < threshold:
+                break
+            previous_loss = loss
 
-            # # sigmoid_derivative = self.sigmoid_derivative(predictions)
-            # dw = (2 / N) * np.dot(X_train.T, errors * d_values)  # Gradient with respect to weights
-            # db = (2 / N) * np.sum(errors * d_values)  # Gradient with respect to bias
-
-            dw[0]=0
-            # Update weights and bias using gradient descent
-            self.weights -= self.learning_rate * dw
-            self.weights[0] -= self.learning_rate  * db
-
-            train_loss = self.evaluate(trainingData, trainingLabels)
-            validation_loss = self.evaluate(validationData, validationLabels)
-            if i % 10 == 0:
-                print(f"Iteration: {i} Train MSE: {train_loss['mse']} Validation loss: {validation_loss['mse']}")
-                print(f"Iteration: {i} Train loss: {train_loss['log loss']} Validation loss: {validation_loss['log loss']}")
-            log_loss_history.append(train_loss["log loss"])
-            mse_history.append(train_loss["mse"])
-            ### check for convergence
-            # if abs(previous_loss - validation_loss["log loss"]) < threshold:
-            #     print("Converged at iteration: ", i)
-            #     break
-            # previous_loss = validation_loss["log loss"]
         return self.weights, log_loss_history, mse_history
-
-
 
     def save_weights(self, weights_path):
         """
