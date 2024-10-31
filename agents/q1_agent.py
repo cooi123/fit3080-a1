@@ -116,7 +116,7 @@ class Q1Agent(ValueEstimationAgent):
                         for next_state, prob in self.MDP.getTransitionStatesAndProbs(state, action):
                             reward = self.MDP.getReward(state, action, next_state)
                             q_value += prob * (reward + self.discount * self.values[next_state[0], next_state[1]])
-                        self.values[state[0], state[1]] = max(self.values[state[0], state[1]], q_value)
+                        self.values[state[0], state[1]] = max(q_value, self.values[state[0], state[1]])
                 max_q = np.max(self.values)
                 delta = np.max(np.abs(self.values - max_q))
                 if delta < 1e-5:
@@ -127,7 +127,7 @@ class Q1Agent(ValueEstimationAgent):
                 print("here")
                 print(self.values)
                 np.savetxt(f"./models/Q1/{gameState.data.layout.layoutFileName[:-4]}.model", self.values,
-                        header=f"{{'discount': {self.discount}, 'iterations': {self.iterations}}}")
+                        header=f"{{'discount': {self.discount}, 'iterations': {self.iterations}}}", fmt="%8.2f")
 
     def computeQValueFromValues(self, state: tuple, action):
         """
@@ -148,14 +148,15 @@ class Q1Agent(ValueEstimationAgent):
 
         You may break ties any way you see fit.
         """
-
-        "*** YOUR CODE HERE ***"
-        best_action = None
-        best_q = -math.inf
-        print(self.MDP.getPossibleActions(state))
+        q_values = []
+        actions = []
         for action in self.MDP.getPossibleActions(state):
             q = self.computeQValueFromValues(state, action)
-            if q > best_q:
-                best_q = q
-                best_action = action
-        return best_action
+            q_values.append(q)
+            actions.append(action)
+
+        max_q = max(q_values)
+        ## If there are multiple actions with the same q value, we choose one randomly
+        best_actions =[actions[i] for i in range(len(actions)) if q_values[i] == max_q]
+        print(best_actions)
+        return random.choice(best_actions)
