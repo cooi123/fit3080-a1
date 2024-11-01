@@ -101,6 +101,7 @@ class PerceptronPacman:
         self.weights = np.random.rand(len(self.features_to_use))
 
         self.activation_function = activation_function
+        self.batch_size =5
 
 
 
@@ -190,11 +191,11 @@ class PerceptronPacman:
         is the label for the feature at data[1]
         """
 
-        # filter the data to only include your chosen features
-        X_eval = data[:, self.features_to_use]
+        # # filter the data to only include your chosen features
+        # X_eval = data[:, self.features_to_use]
 
         # #mse
-        predictions = self.predict(X_eval)
+        predictions = self.predict(data)
         loss = None
         if self.activation_function == "sigmoid":
             # log loss
@@ -222,11 +223,11 @@ class PerceptronPacman:
         is the label for the feature at data[1]
         """
 
-        # filter the data to only include your chosen features
-        X_eval = data[:, self.features_to_use]
+        # # filter the data to only include your chosen features
+        # X_eval = data[:, self.features_to_use]
 
         # #mse
-        predictions = self.predict(X_eval)
+        predictions = self.predict(data)
         mse = np.mean((labels - predictions) ** 2)
         return mse
     def derivative(self, x):
@@ -245,7 +246,7 @@ class PerceptronPacman:
         """
 
         # filter the data to only include your chosen features
-        X = X[:, self.features_to_use]
+        # X = X[:, self.features_to_use]
 
         N, m = X.shape
         mini_batches = []
@@ -257,9 +258,8 @@ class PerceptronPacman:
             X_mini = X[i:i + batch_size]
             y_mini = y[i:i + batch_size]
             mini_batches.append((X_mini, y_mini))
-
         return mini_batches
-    def train(self, trainingData, trainingLabels, validationData, validationLabels):
+    def train(self, trainingData, trainingLabels, validationData, validationLabels, batch_split = 5):
         """
         This function should take training and validation data sets and train the perceptron
 
@@ -280,15 +280,12 @@ class PerceptronPacman:
         previous_loss = float('inf')  # Initialize with a very large loss
         mse_history = []  # List to store MSE at each iteration
         log_loss_history = []  # List to store log loss at each iteration
-
+        self.batch_size = N//batch_split
         for i in range(self.max_iterations):
             # Get mini-batches
             loss = 0
-            row=0
-            for X_train_mini, y_train_mini in self.get_mini_batches(X_train, trainingLabels, N//5):
+            for X_train_mini, y_train_mini in self.get_mini_batches(X_train, trainingLabels, self.batch_size):
 
-                row+=len(X_train_mini)
-                # Forward pass
                 predictions = self.predict(X_train_mini)
                 errors = predictions - y_train_mini
                 d_values = self.derivative(predictions)
@@ -310,8 +307,8 @@ class PerceptronPacman:
             if i %100 == 0:
                 print(f"Iteration {i}: Loss: {loss}, MSE Validation: {mse}")
             #Early stopping
-            if abs(previous_loss - loss) < threshold:
-                break
+            # if abs(previous_loss - loss) < threshold:
+            #     break
             previous_loss = loss
 
         return self.weights, log_loss_history, mse_history
@@ -321,7 +318,7 @@ class PerceptronPacman:
         Saves your weights to a .model file. You're free to format this however you like.
         For example with a single layer perceptron you could just save a single line with all the weights.
         """
-        metadata = f"{{'learning_rate': {self.learning_rate}, 'num_iterations': {self.max_iterations}, 'activation_function': '{self.activation_function}'}}"
+        metadata = f"{{'learning_rate': {self.learning_rate}, 'num_iterations': {self.max_iterations}, 'activation_function': '{self.activation_function}', 'batch_size': {self.batch_size}, 'features': {self.features_to_use}}}"
         np.savetxt(weights_path, self.weights, header = metadata)
 
     def load_weights(self, weights_path):
@@ -337,6 +334,7 @@ class PerceptronPacman:
         self.learning_rate = metadata["learning_rate"]
         self.max_iterations = metadata["num_iterations"]
         self.activation_function = metadata["activation_function"]
+        self.features_to_use = metadata.get("features", self.features_to_use)
         #load weights
         self.weights = np.loadtxt(weights_path)
 

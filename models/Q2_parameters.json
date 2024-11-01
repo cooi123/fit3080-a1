@@ -1,11 +1,11 @@
 {
 "tiny": {
-    "epsilon":0.1,
-    "alpha":0.7,
+    "epsilon":0.9,
+    "alpha":1,
     "gamma": 1
     },
 "small": {
-    "epsilon":0.1,
+    "epsilon":0.5,
     "alpha":0.5,
     "gamma": 1
     },

@@ -119,8 +119,8 @@ class Q1Agent(ValueEstimationAgent):
                         self.values[state[0], state[1]] = max(q_value, self.values[state[0], state[1]])
                 max_q = np.max(self.values)
                 delta = np.max(np.abs(self.values - max_q))
-                if delta < 1e-5:
-                    break
+                # if delta < 1e-5:
+                #     break
             # VALUE ITERATION ENDS HERE
             # Save the learnt values to a file for you if want to inspect them
             if self.save_values_after_training:
@@ -128,7 +128,6 @@ class Q1Agent(ValueEstimationAgent):
                 print(self.values)
                 np.savetxt(f"./models/Q1/{gameState.data.layout.layoutFileName[:-4]}.model", self.values,
                         header=f"{{'discount': {self.discount}, 'iterations': {self.iterations}}}", fmt="%8.2f")
-
     def computeQValueFromValues(self, state: tuple, action):
         """
         Compute the Q-value of action in state from the
