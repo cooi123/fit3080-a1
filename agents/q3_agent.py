@@ -21,6 +21,7 @@ import samples
 
 from featureExtractors import enhancedFeatureExtractorPacman, FEATURE_NAMES
 from perceptronPacman import PerceptronPacman
+from perceptronPacmanMulti import PerceptronPacman as PerceptronPacmanMulti
 import numpy as np
 from pacman import GameState
 
@@ -55,7 +56,6 @@ class Q3Agent(Agent):
             feature_vector = (feature_vector - self.min_values) / (self.max_values - self.min_values)
             value = self.perceptron.predict(feature_vector)
             action_values[action] = value
-
         return max(action_values, key=action_values.get)
 
 

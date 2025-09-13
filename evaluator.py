@@ -1,4 +1,5 @@
 import glob
+import itertools
 import os
 import subprocess
 import sys
@@ -72,21 +73,27 @@ def readCommand( argv ):
 
     return args
 
-
+possible_gamma = [0.1, 0.3, 0.5, 0.7, 0.9, 1]
 def get_q1_parameters(layout_name, parameters_json):
     if "VI_small" in layout_name:
-        return parameters_json["small"]["gamma"], 50
+        # return [(g,50) for g in possible_gamma]
+        return  50
     elif "VI_medium" in layout_name:
-        return parameters_json["medium"]["gamma"], 100
+        # return [(g, 100) for g in possible_gamma]
+        return  100
     else:
-        return parameters_json["big"]["gamma"], 150
+        # return [(g, 150) for g in possible_gamma]
+        return  150
 
 def get_q2_parameters(layout_name, parameters_json):
     if "QL_tiny" in layout_name:
-        return parameters_json["tiny"]["epsilon"], parameters_json["tiny"]["alpha"], parameters_json["tiny"]["gamma"], 100
+        return 50
+        # return parameters_json["tiny"]["epsilon"], parameters_json["tiny"]["alpha"], parameters_json["tiny"]["gamma"], 100
     elif "QL_small" in layout_name:
-        return parameters_json["small"]["epsilon"], parameters_json["small"]["alpha"], parameters_json["small"]["gamma"], 200
+        return 50
+        # return parameters_json["small"]["epsilon"], parameters_json["small"]["alpha"], parameters_json["small"]["gamma"], 200
     else:
+        return 50
         return parameters_json["medium"]["epsilon"], parameters_json["medium"]["alpha"], parameters_json["medium"]["gamma"], 300
     
 
@@ -114,6 +121,8 @@ if __name__ == "__main__":
     question_3_pattern = "ML_*.lay"
     question_3_layouts = glob.glob(layouts_dir + question_3_pattern)
 
+    # cross_product = list(itertools.product(question_1_layouts, possible_gamma))
+
     question_1_setup: Dict = {
         'layout': question_1_layouts,
         'average_score': [None] * len(question_1_layouts),
@@ -132,21 +141,38 @@ if __name__ == "__main__":
         'win_rate': [None] * len(question_3_layouts),
     }
 
-    if disclaimer() != "y":
-        print("")
-        exit()
+    q2_alpha = [0.1,  0.5, 1]
+    q2_epsilon = [0.1, 0.3, 0.5, 0.7, 0.9, 1]
+    q2_gamma = [0.1, 0.5,  1]
+    q2_numTraining = [100, 200, 300]
+
+    q2_combination = list(itertools.product(question_2_layouts, q2_alpha, q2_gamma))
+    question_2 = pd.DataFrame(q2_combination, columns=['layout', 'alpha', 'gamma'])
+    question_2["epsilon"] = 0.1
+
+    # if disclaimer() != "y":
+    #     print("")
+    #     exit()
+
+    # question_1 = pd.DataFrame(cross_product, columns=['layout', 'gamma'])
 
     question_1 = pd.DataFrame(question_1_setup)
-    question_2 = pd.DataFrame(question_2_setup)
+    # question_2 = pd.DataFrame(question_2_setup)
     question_3 = pd.DataFrame(question_3_setup)
+
+
     
-    question_1["gamma"], question_1["iterations"] = zip(*question_1["layout"].apply(lambda l: get_q1_parameters(l, q1_parameters_json)))
-    question_2["epsilon"], question_2["alpha"], question_2["gamma"], question_2["numTrainingEpisodes"] = zip(*question_2["layout"].apply(lambda l: get_q2_parameters(l, q2_parameters_json)))
-    
+    # question_1["iterations"] = question_1["layout"].apply(lambda l:(get_q1_parameters(l, q1_parameters_json)))
+    # question_1["gamma"] = question_1["gamma"].astype(float)
+    # question_1["average_score"] = None
+    # question_1["win_rate"] = None
+    question_2["numTrainingEpisodes"] = question_2["layout"].apply(lambda l:(get_q2_parameters(l, q2_parameters_json)))
+
     question_1 = question_1.sort_values(by="layout").reset_index(drop=True)
     question_2 = question_2.sort_values(by="layout").reset_index(drop=True)
     question_3 = question_3.sort_values(by="layout").reset_index(drop=True)
 
+    print(question_2)
     # Question 1a
     if args["q1"]:
         for index, row in (t := tqdm(question_1.iterrows(), total=question_1.shape[0])):
@@ -154,7 +180,8 @@ if __name__ == "__main__":
 
             t.set_description(f"Running Q1:{row['layout']}")
             command = ['python', 'pacman.py', '-l', row['layout'], '-p', 'Q1Agent', '-a',
-            f'discount={row["gamma"]},iterations={row["iterations"]}', '--timeout=1', '-q', '-g', 'StationaryGhost', '-n', '40', '-f']
+                       f'discount={row["gamma"]},iterations={row["iterations"]}', '--timeout=1', '-q', '-g',
+                       'StationaryGhost', '-n', '40', '-f']
             result = run(command)
 
             re_match = re.search(r"Average\sScore:\s*(.*)$", result.stdout.decode('utf-8'), re.MULTILINE)
@@ -162,6 +189,7 @@ if __name__ == "__main__":
 
             re_match = re.search(r"Win\sRate:\s*(.*)$", result.stdout.decode('utf-8'), re.MULTILINE)
             question_1.at[index, 'win_rate'] = re_match.group(1) if re_match else None
+            # question_1.to_csv("./A4/Question1_20runs.csv", index=False)
 
     # Question 2
     if args["q2"]:
@@ -179,32 +207,60 @@ if __name__ == "__main__":
 
             re_match = re.search(r"Win\sRate:\s*(.*)$", result.stdout.decode('utf-8'), re.MULTILINE)
             question_2.at[index, 'win_rate'] = re_match.group(1) if re_match else None
-
+        question_2.to_csv("./A4/Question2_20runs.csv", index=False)
+    all_results = []
+    # models = ["models/q3_weights_relu_batch5.model", "models/q3_weights_sigmoid_batch5.model", "models/q3_weights_tanh_batch5.model"]
+    models =["models/q3_weights_tanh_batch5.model", "models/q3_weights_tanh_batch10.model", "models/q3_weights_tanh_batch20.model", "models/q3_weights_tanh_batch50.model", "models/q3_weights_tanh_batch100.model"]
+    # models = ["./models/q3_weights_tanhfeatures_8.model", "./models/q3_weights_tanhfeatures_14.model", "./models/q3_weights_tanhfeatures_19.model"]
     # Question 1c
     if args["q3"]:
-        for index, row in (t := tqdm(question_3.iterrows(), total=question_3.shape[0])):
-            if not os.path.isfile(row['layout']): continue
+        for model in models:
+            print(f"Running Q3 with model: {model}")
+            # Iterate over rows in question_3
+            for index, row in (t := tqdm(question_3.iterrows(), total=question_3.shape[0])):
+                if not os.path.isfile(row['layout']):
+                    continue
 
-            t.set_description(f"Running Q1c:{row['layout']}")
-            command = ['python', 'pacman.py', '-l', row['layout'], '-p', 'Q3Agent', '--timeout=5', '-q', '-n', '40', '-f']
-            result = run(command)
+                t.set_description(f"Running Q1c: {row['layout']}")
+                weights_path = 'weights_path=' + str(model)
 
-            re_match = re.search(r"Average\sScore:\s*(.*)$", result.stdout.decode('utf-8'), re.MULTILINE)
-            question_3.at[index, 'average_score'] = re_match.group(1) if re_match else None
+                # Construct and run the command
+                command = ['python', 'pacman.py', '-l', row['layout'], '-p', 'Q3Agent', '--timeout=5', '-q', '-n', '40',
+                           '-f', '-a', weights_path]
+                result = run(command)
 
-            re_match = re.search(r"Win\sRate:\s*(.*)$", result.stdout.decode('utf-8'), re.MULTILINE)
-            question_3.at[index, 'win_rate'] = re_match.group(1) if re_match else None
+                # Extract results with regular expressions
+                re_match = re.search(r"Average\sScore:\s*(.*)$", result.stdout.decode('utf-8'), re.MULTILINE)
+                average_score = re_match.group(1) if re_match else None
 
+                re_match = re.search(r"Win\sRate:\s*(.*)$", result.stdout.decode('utf-8'), re.MULTILINE)
+                win_rate = re_match.group(1) if re_match else None
+
+                # Collect results in a dictionary
+                result_row = {
+                    'layout': row['layout'],
+                    'average_score': average_score,
+                    'win_rate': win_rate,
+                    'model': model,
+
+                }
+                all_results.append(result_row)
+
+        # Convert the list of results into a DataFrame and save to CSV
+        results_df = pd.DataFrame(all_results)
+        results_df.to_csv("./A4/Question3_batch_comparison.csv", index=False)
 
     pd.set_option('display.max_columns', None)
     pd.set_option('display.max_colwidth', None)
     pd.set_option('display.width', 1000)
 
+
+
     print("\nEvaluation Report")
     print("=" * 160)
     if args["q1"]: print(f"Question 1 Results:\n{question_1.to_markdown()}\n")
     if args["q2"]: print(f"Question 2 Results:\n{question_2.to_markdown()}\n")
-    if args["q3"]: print(f"Question 3 Results:\n{question_3.to_markdown()}\n")
+    if args["q3"]: print(f"Question 3 Results:\n{results_df.to_markdown()}\n")
 
     print("=" * 160)
 

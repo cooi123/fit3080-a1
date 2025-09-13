@@ -1,0 +1,175 @@
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_bigSearch.lay
+Path found with total cost of 354 in 0.0349991322 seconds
+Pacman emerges victorious! Score: 2356
+Remaining Food: 0
+moveHistory: [[(0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East')]]
+pathLength: [354]
+Average Score: 2356.0
+Scores:        2356.0
+Win Rate:      1/1 (1.00)
+Record:        Win
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_boxSearch.lay
+Path found with total cost of 62 in 0.0029983521 seconds
+Pacman emerges victorious! Score: 738
+Remaining Food: 0
+moveHistory: [[(0, 'North'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North')]]
+pathLength: [62]
+Average Score: 738.0
+Scores:        738.0
+Win Rate:      1/1 (1.00)
+Record:        Win
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_closed.lay
+Path found with total cost of 38 in 0.0020005703 seconds
+Remaining Food: 2
+moveHistory: [[(0, 'East'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West')]]
+pathLength: [38]
+Average Score: 122.0
+Scores:        122.0
+Win Rate:      0/1 (0.00)
+Record:        Draw
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_greedySearch.lay
+Path found with total cost of 20 in 0.0010006428 seconds
+Pacman emerges victorious! Score: 610
+Remaining Food: 0
+moveHistory: [[(0, 'West'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South')]]
+pathLength: [20]
+Average Score: 610.0
+Scores:        610.0
+Win Rate:      1/1 (1.00)
+Record:        Win
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_mediumDottedMaze.lay
+Path found with total cost of 74 in 0.0019996166 seconds
+Pacman emerges victorious! Score: 646
+Remaining Food: 0
+moveHistory: [[(0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West')]]
+pathLength: [74]
+Average Score: 646.0
+Scores:        646.0
+Win Rate:      1/1 (1.00)
+Record:        Win
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_mediumSearch.lay
+Path found with total cost of 171 in 0.0100200176 seconds
+Pacman emerges victorious! Score: 1409
+Remaining Food: 0
+moveHistory: [[(0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'East'), (0, 'South'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'West'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'West'), (0, 'South'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'East'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East')]]
+pathLength: [171]
+Average Score: 1409.0
+Scores:        1409.0
+Win Rate:      1/1 (1.00)
+Record:        Win
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_oddSearch.lay
+Path found with total cost of 63 in 0.0020000935 seconds
+Pacman emerges victorious! Score: 907
+Remaining Food: 0
+moveHistory: [[(0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'East')]]
+pathLength: [63]
+Average Score: 907.0
+Scores:        907.0
+Win Rate:      1/1 (1.00)
+Record:        Win
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_openSearch.lay
+Path found with total cost of 98 in 0.0064969063 seconds
+Pacman emerges victorious! Score: 1292
+Remaining Food: 0
+moveHistory: [[(0, 'North'), (0, 'North'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South')]]
+pathLength: [98]
+Average Score: 1292.0
+Scores:        1292.0
+Win Rate:      1/1 (1.00)
+Record:        Win
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_smallSearch.lay
+Path found with total cost of 48 in 0.0010259151 seconds
+Pacman emerges victorious! Score: 622
+Remaining Food: 0
+moveHistory: [[(0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'South'), (0, 'West'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South')]]
+pathLength: [48]
+Average Score: 622.0
+Scores:        622.0
+Win Rate:      1/1 (1.00)
+Record:        Win
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_tinySearch.lay
+Path found with total cost of 31 in 0.0000000000 seconds
+Pacman emerges victorious! Score: 569
+Remaining Food: 0
+moveHistory: [[(0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South')]]
+pathLength: [31]
+Average Score: 569.0
+Scores:        569.0
+Win Rate:      1/1 (1.00)
+Record:        Win
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_trickySearch.lay
+Path found with total cost of 68 in 0.0019986629 seconds
+Pacman emerges victorious! Score: 562
+Remaining Food: 0
+moveHistory: [[(0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'North'), (0, 'East'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West')]]
+pathLength: [68]
+Average Score: 562.0
+Scores:        562.0
+Win Rate:      1/1 (1.00)
+Record:        Win

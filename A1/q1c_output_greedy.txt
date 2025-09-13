@@ -1,0 +1,120 @@
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_bigSearch.lay
+Path found with total cost of 334 in 0.0435118675 seconds
+Pacman emerges victorious! Score: 2376
+pathLength: [334]
+Scores:        2376.0
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_boxSearch.lay
+Path found with total cost of 64 in 0.0049991608 seconds
+Pacman emerges victorious! Score: 736
+pathLength: [64]
+Scores:        736.0
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_closed.lay
+Pacman crashed
+pathLength: [0]
+Scores:        0.0
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_greedySearch.lay
+Path found with total cost of 20 in 0.0000000000 seconds
+Pacman emerges victorious! Score: 610
+pathLength: [20]
+Scores:        610.0
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_mediumDottedMaze.lay
+Path found with total cost of 74 in 0.0029995441 seconds
+Pacman emerges victorious! Score: 646
+pathLength: [74]
+Scores:        646.0
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_mediumSearch.lay
+Path found with total cost of 171 in 0.0244987011 seconds
+Pacman emerges victorious! Score: 1409
+pathLength: [171]
+Scores:        1409.0
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_oddSearch.lay
+Path found with total cost of 63 in 0.0025596619 seconds
+Pacman emerges victorious! Score: 907
+pathLength: [63]
+Scores:        907.0
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_openSearch.lay
+Path found with total cost of 98 in 0.0155053139 seconds
+Pacman emerges victorious! Score: 1292
+pathLength: [98]
+Scores:        1292.0
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_smallSearch.lay
+Path found with total cost of 42 in 0.0025873184 seconds
+Pacman emerges victorious! Score: 628
+pathLength: [42]
+Scores:        628.0
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_tinySearch.lay
+Path found with total cost of 31 in 0.0009994507 seconds
+Pacman emerges victorious! Score: 569
+pathLength: [31]
+Scores:        569.0
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1c_solver from <module 'q1c_solver' from './solvers\\q1c_solver.py'>
+Loading q1c_problem from <module 'q1c_problem' from './problems\\q1c_problem.py'>
+[SearchAgent] using search function q1c_solver
+[SearchAgent] using problem type q1c_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1c_trickySearch.lay
+Path found with total cost of 68 in 0.0019998550 seconds
+Pacman emerges victorious! Score: 562
+pathLength: [68]
+Scores:        562.0

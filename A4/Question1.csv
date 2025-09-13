@@ -1,0 +1,217 @@
+layout,gamma,iterations,average_score,win_rate
+./layouts\VI_bigMaze1_1.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_1.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_1.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_1.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_1.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_1.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_2.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_2.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_2.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_2.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_2.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_2.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_3.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_3.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_3.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_3.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_3.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_3.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_4.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_4.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_4.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_4.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_4.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze1_4.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_1.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_1.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_1.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_1.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_1.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_1.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_2.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_2.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_2.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_2.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_2.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_2.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_3.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_3.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_3.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_3.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_3.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_3.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_4.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_4.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_4.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_4.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_4.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze2_4.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_1.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_1.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_1.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_1.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_1.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_1.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_2.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_2.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_2.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_2.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_2.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_2.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_3.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_3.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_3.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_3.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_3.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_3.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_4.lay,0.9,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_4.lay,0.1,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_4.lay,0.3,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_4.lay,0.5,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_4.lay,0.7,150,"0.0","0/1 (0.00)"
+./layouts\VI_bigMaze3_4.lay,1.0,150,"0.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_1.lay,1.0,100,"476.0","1/1 (1.00)"
+./layouts\VI_mediumMaze1_1.lay,0.7,100,"481.0","1/1 (1.00)"
+./layouts\VI_mediumMaze1_1.lay,0.9,100,"-517.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_1.lay,0.3,100,"-609.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_1.lay,0.1,100,"-609.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_1.lay,0.5,100,"474.0","1/1 (1.00)"
+./layouts\VI_mediumMaze1_2.lay,0.1,100,"-609.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_2.lay,0.3,100,"-609.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_2.lay,0.5,100,"474.0","1/1 (1.00)"
+./layouts\VI_mediumMaze1_2.lay,0.7,100,"481.0","1/1 (1.00)"
+./layouts\VI_mediumMaze1_2.lay,0.9,100,"-517.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_2.lay,1.0,100,"478.0","1/1 (1.00)"
+./layouts\VI_mediumMaze1_3.lay,1.0,100,"480.0","1/1 (1.00)"
+./layouts\VI_mediumMaze1_3.lay,0.7,100,"-517.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_3.lay,0.9,100,"-517.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_3.lay,0.3,100,"-642.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_3.lay,0.1,100,"-642.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_3.lay,0.5,100,"475.0","1/1 (1.00)"
+./layouts\VI_mediumMaze1_4.lay,0.1,100,"-642.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_4.lay,0.3,100,"-642.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_4.lay,0.5,100,"400.0","1/1 (1.00)"
+./layouts\VI_mediumMaze1_4.lay,0.7,100,"-514.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_4.lay,0.9,100,"-514.0","0/1 (0.00)"
+./layouts\VI_mediumMaze1_4.lay,1.0,100,"-517.0","0/1 (0.00)"
+./layouts\VI_mediumMaze2_1.lay,0.9,100,"486.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_1.lay,0.1,100,"-583.0","0/1 (0.00)"
+./layouts\VI_mediumMaze2_1.lay,0.3,100,"-583.0","0/1 (0.00)"
+./layouts\VI_mediumMaze2_1.lay,0.5,100,"419.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_1.lay,0.7,100,"479.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_1.lay,1.0,100,"465.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_2.lay,0.9,100,"-517.0","0/1 (0.00)"
+./layouts\VI_mediumMaze2_2.lay,0.7,100,"486.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_2.lay,1.0,100,"488.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_2.lay,0.3,100,"484.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_2.lay,0.1,100,"476.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_2.lay,0.5,100,"-528.0","0/1 (0.00)"
+./layouts\VI_mediumMaze2_3.lay,0.1,100,"476.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_3.lay,0.3,100,"-530.0","0/1 (0.00)"
+./layouts\VI_mediumMaze2_3.lay,0.5,100,"-509.0","0/1 (0.00)"
+./layouts\VI_mediumMaze2_3.lay,0.7,100,"499.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_3.lay,0.9,100,"499.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_3.lay,1.0,100,"499.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_4.lay,1.0,100,"482.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_4.lay,0.9,100,"488.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_4.lay,0.7,100,"474.0","1/1 (1.00)"
+./layouts\VI_mediumMaze2_4.lay,0.5,100,"-557.0","0/1 (0.00)"
+./layouts\VI_mediumMaze2_4.lay,0.3,100,"-557.0","0/1 (0.00)"
+./layouts\VI_mediumMaze2_4.lay,0.1,100,"-557.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_1.lay,0.1,100,"-521.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_1.lay,0.3,100,"-521.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_1.lay,0.5,100,"-521.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_1.lay,0.7,100,"-521.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_1.lay,0.9,100,"487.0","1/1 (1.00)"
+./layouts\VI_mediumMaze3_1.lay,1.0,100,"415.0","1/1 (1.00)"
+./layouts\VI_mediumMaze3_2.lay,0.9,100,"312.0","1/1 (1.00)"
+./layouts\VI_mediumMaze3_2.lay,0.7,100,"-521.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_2.lay,1.0,100,"438.0","1/1 (1.00)"
+./layouts\VI_mediumMaze3_2.lay,0.3,100,"-521.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_2.lay,0.1,100,"-521.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_2.lay,0.5,100,"-521.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_3.lay,0.1,100,"418.0","1/1 (1.00)"
+./layouts\VI_mediumMaze3_3.lay,0.3,100,"418.0","1/1 (1.00)"
+./layouts\VI_mediumMaze3_3.lay,0.5,100,"418.0","1/1 (1.00)"
+./layouts\VI_mediumMaze3_3.lay,0.7,100,"423.0","1/1 (1.00)"
+./layouts\VI_mediumMaze3_3.lay,0.9,100,"485.0","1/1 (1.00)"
+./layouts\VI_mediumMaze3_3.lay,1.0,100,"474.0","1/1 (1.00)"
+./layouts\VI_mediumMaze3_4.lay,0.9,100,"-518.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_4.lay,0.7,100,"-518.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_4.lay,1.0,100,"472.0","1/1 (1.00)"
+./layouts\VI_mediumMaze3_4.lay,0.3,100,"-537.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_4.lay,0.1,100,"-535.0","0/1 (0.00)"
+./layouts\VI_mediumMaze3_4.lay,0.5,100,"486.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_1.lay,0.9,50,"502.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_1.lay,0.7,50,"502.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_1.lay,1.0,50,"486.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_1.lay,0.3,50,"-599.0","0/1 (0.00)"
+./layouts\VI_smallMaze1_1.lay,0.1,50,"403.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_1.lay,0.5,50,"502.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_2.lay,0.1,50,"499.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_2.lay,0.3,50,"499.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_2.lay,0.5,50,"498.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_2.lay,0.7,50,"498.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_2.lay,0.9,50,"498.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_2.lay,1.0,50,"498.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_3.lay,1.0,50,"484.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_3.lay,0.7,50,"494.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_3.lay,0.9,50,"494.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_3.lay,0.3,50,"475.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_3.lay,0.1,50,"403.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_3.lay,0.5,50,"475.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_4.lay,0.1,50,"403.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_4.lay,0.3,50,"-599.0","0/1 (0.00)"
+./layouts\VI_smallMaze1_4.lay,0.5,50,"476.0","1/1 (1.00)"
+./layouts\VI_smallMaze1_4.lay,0.7,50,"-509.0","0/1 (0.00)"
+./layouts\VI_smallMaze1_4.lay,0.9,50,"-509.0","0/1 (0.00)"
+./layouts\VI_smallMaze1_4.lay,1.0,50,"488.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_1.lay,0.9,50,"-518.0","0/1 (0.00)"
+./layouts\VI_smallMaze2_1.lay,0.7,50,"488.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_1.lay,1.0,50,"475.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_1.lay,0.3,50,"-554.0","0/1 (0.00)"
+./layouts\VI_smallMaze2_1.lay,0.1,50,"436.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_1.lay,0.5,50,"467.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_2.lay,0.9,50,"497.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_2.lay,0.7,50,"497.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_2.lay,1.0,50,"490.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_2.lay,0.3,50,"-507.0","0/1 (0.00)"
+./layouts\VI_smallMaze2_2.lay,0.1,50,"-507.0","0/1 (0.00)"
+./layouts\VI_smallMaze2_2.lay,0.5,50,"-507.0","0/1 (0.00)"
+./layouts\VI_smallMaze2_3.lay,0.1,50,"469.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_3.lay,0.3,50,"504.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_3.lay,0.5,50,"504.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_3.lay,0.7,50,"504.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_3.lay,0.9,50,"504.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_3.lay,1.0,50,"495.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_4.lay,1.0,50,"486.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_4.lay,0.9,50,"503.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_4.lay,0.7,50,"503.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_4.lay,0.3,50,"503.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_4.lay,0.1,50,"503.0","1/1 (1.00)"
+./layouts\VI_smallMaze2_4.lay,0.5,50,"503.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_1.lay,0.1,50,"-561.0","0/1 (0.00)"
+./layouts\VI_smallMaze3_1.lay,0.3,50,"-561.0","0/1 (0.00)"
+./layouts\VI_smallMaze3_1.lay,0.5,50,"-561.0","0/1 (0.00)"
+./layouts\VI_smallMaze3_1.lay,0.7,50,"-561.0","0/1 (0.00)"
+./layouts\VI_smallMaze3_1.lay,0.9,50,"489.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_1.lay,1.0,50,"484.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_2.lay,1.0,50,"480.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_2.lay,0.7,50,"-505.0","0/1 (0.00)"
+./layouts\VI_smallMaze3_2.lay,0.9,50,"-517.0","0/1 (0.00)"
+./layouts\VI_smallMaze3_2.lay,0.3,50,"-505.0","0/1 (0.00)"
+./layouts\VI_smallMaze3_2.lay,0.1,50,"-505.0","0/1 (0.00)"
+./layouts\VI_smallMaze3_2.lay,0.5,50,"-505.0","0/1 (0.00)"
+./layouts\VI_smallMaze3_3.lay,0.1,50,"-516.0","0/1 (0.00)"
+./layouts\VI_smallMaze3_3.lay,0.3,50,"-517.0","0/1 (0.00)"
+./layouts\VI_smallMaze3_3.lay,0.5,50,"495.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_3.lay,0.7,50,"498.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_3.lay,0.9,50,"498.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_3.lay,1.0,50,"470.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_4.lay,0.9,50,"504.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_4.lay,0.1,50,"504.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_4.lay,0.3,50,"504.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_4.lay,0.5,50,"504.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_4.lay,0.7,50,"504.0","1/1 (1.00)"
+./layouts\VI_smallMaze3_4.lay,1.0,50,"499.0","1/1 (1.00)"

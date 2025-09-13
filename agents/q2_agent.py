@@ -58,9 +58,7 @@ class Q2Agent(ReinforcementAgent):
         """
 
         self.index = 0  # This is always Pacman
-
         ReinforcementAgent.__init__(self, **args)
-
         # do we want to save values after training? Will be string if read from command line so eval() the string to get a boolean
         if type(save_values) == str:
             self.save_values_after_training = eval(save_values)
@@ -106,9 +104,12 @@ class Q2Agent(ReinforcementAgent):
             self.learningQvalues = False
 
             if self.save_values_after_training:
+                temp_arr = np.max(self.Q_values, axis=2)
+                print(f"{{'gamma':{self.discount}, 'num_training':{self.numTraining}, 'epsilon':{self.epsilon_to_write}, 'alpha':{self.alpha_to_write}}}")
+
                 width, height, depth = self.Q_values.shape
                 flattenedQ = self.Q_values.reshape((width*depth, height))
-                np.savetxt(f"./models/Q2/{state.data.layout.layoutFileName[:-4]}.model", flattenedQ,
+                np.savetxt(f"./models/Q2/{state.data.layout.layoutFileName[:-4]}.model", temp_arr,
                         header=f"{{'gamma':{self.discount}, 'num_training':{self.numTraining}, 'epsilon':{self.epsilon_to_write}, 'alpha':{self.alpha_to_write}}}")
 
         # set epsilon to 0 for testing
@@ -226,7 +227,6 @@ class Q2Agent(ReinforcementAgent):
         HINT: To pick randomly from a list, use random.choice(list)
         HINT: You might want to use self.getLegalActions(state)
         """
-        "*** YOUR CODE HERE ***"
         if not self.getLegalActions(state):
             return None
         if util.flipCoin(self.epsilon):
@@ -247,6 +247,7 @@ class Q2Agent(ReinforcementAgent):
           it will be called on your behalf
         """
         "*** YOUR CODE HERE ***"
+
         action_index = self.getActionIndex(action)
         current_state_x, current_state_y = state.getPacmanPosition()
         next_max_q_value = self.computeValueFromQValues(nextState)

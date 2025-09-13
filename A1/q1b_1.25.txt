@@ -1,0 +1,176 @@
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_bigCorners.lay
+Number of node expansions: 37
+Path found with total cost of 30 in 0.0020000935 seconds
+Remaining Food: 3
+moveHistory: [[(0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South')]]
+pathLength: [30]
+Average Score: -20.0
+Scores:        -20.0
+Win Rate:      0/1 (0.00)
+Record:        Draw
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_mediumCorners2.lay
+Number of node expansions: 88
+Path found with total cost of 32 in 0.0020008087 seconds
+Remaining Food: 3
+moveHistory: [[(0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East')]]
+pathLength: [32]
+Average Score: -22.0
+Scores:        -22.0
+Win Rate:      0/1 (0.00)
+Record:        Draw
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_tinyCorners.lay
+Number of node expansions: 3
+Path found with total cost of 3 in 0.0000000000 seconds
+Remaining Food: 3
+moveHistory: [[(0, 'North'), (0, 'East'), (0, 'East')]]
+pathLength: [3]
+Average Score: 7.0
+Scores:        7.0
+Win Rate:      0/1 (0.00)
+Record:        Draw
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_bigCorners2.lay
+Number of node expansions: 161
+Path found with total cost of 43 in 0.0049962997 seconds
+Remaining Food: 3
+moveHistory: [[(0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North')]]
+pathLength: [43]
+Average Score: -33.0
+Scores:        -33.0
+Win Rate:      0/1 (0.00)
+Record:        Draw
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_openCorners.lay
+Number of node expansions: 54
+Path found with total cost of 23 in 0.0019981861 seconds
+Remaining Food: 3
+moveHistory: [[(0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North'), (0, 'North')]]
+pathLength: [23]
+Average Score: -13.0
+Scores:        -13.0
+Win Rate:      0/1 (0.00)
+Record:        Draw
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_tinyCorners2.lay
+Number of node expansions: 1
+Path found with total cost of 1 in 0.0000000000 seconds
+Remaining Food: 3
+moveHistory: [[(0, 'East')]]
+pathLength: [1]
+Average Score: 9.0
+Scores:        9.0
+Win Rate:      0/1 (0.00)
+Record:        Draw
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_closed.lay
+Number of node expansions: 54
+Path found with total cost of 38 in 0.0019991398 seconds
+Remaining Food: 2
+moveHistory: [[(0, 'East'), (0, 'South'), (0, 'South'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'East'), (0, 'East'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West')]]
+pathLength: [38]
+Average Score: -28.0
+Scores:        -28.0
+Win Rate:      0/1 (0.00)
+Record:        Draw
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_openCorners2.lay
+Number of node expansions: 44
+Path found with total cost of 13 in 0.0010356903 seconds
+Remaining Food: 3
+moveHistory: [[(0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West')]]
+pathLength: [13]
+Average Score: -3.0
+Scores:        -3.0
+Win Rate:      0/1 (0.00)
+Record:        Draw
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_trickyCorners.lay
+Number of node expansions: 10
+Path found with total cost of 10 in 0.0009987354 seconds
+Remaining Food: 3
+moveHistory: [[(0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North'), (0, 'North')]]
+pathLength: [10]
+Average Score: 0.0
+Scores:        0.0
+Win Rate:      0/1 (0.00)
+Record:        Draw
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_mediumCorners.lay
+Number of node expansions: 19
+Path found with total cost of 18 in 0.0009996891 seconds
+Remaining Food: 3
+moveHistory: [[(0, 'North'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'East'), (0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'South'), (0, 'South'), (0, 'West'), (0, 'West')]]
+pathLength: [18]
+Average Score: -8.0
+Scores:        -8.0
+Win Rate:      0/1 (0.00)
+Record:        Draw
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_smallCorners.lay
+Number of node expansions: 23
+Path found with total cost of 14 in 0.0009989738 seconds
+Remaining Food: 3
+moveHistory: [[(0, 'North'), (0, 'North'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'South'), (0, 'West'), (0, 'West'), (0, 'West'), (0, 'North')]]
+pathLength: [14]
+Average Score: -4.0
+Scores:        -4.0
+Win Rate:      0/1 (0.00)
+Record:        Draw

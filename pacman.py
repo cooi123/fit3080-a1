@@ -732,7 +732,7 @@ def runGames( layout, pacman, ghosts, display, numGames, record, numTraining = 0
 
         winRate = wins.count(1)/ float(len(wins))
         print(f"Remaining Food: {', '.join([str(rf) for rf in remaining_foods])}")
-        print('moveHistory: ' + str(move_histories))
+        # print('moveHistory: ' + str(move_histories))
         print('pathLength: ' + str(path_lengths))
         print('Average Score:', sum(scores) / float(len(scores)))
         print('Scores:       ', ', '.join([str(score) for score in scores]))

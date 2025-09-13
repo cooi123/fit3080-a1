@@ -15,6 +15,7 @@
 from game import Directions, Agent, Actions
 
 import random,util,time
+import pandas as pd
 
 
 class ValueEstimationAgent(Agent):
@@ -103,6 +104,7 @@ class ReinforcementAgent(ValueEstimationAgent):
     ####################################
     #    Override These Functions      #
     ####################################
+
 
     def update(self, state, action, nextState, reward):
         """
@@ -235,8 +237,10 @@ class ReinforcementAgent(ValueEstimationAgent):
             self.lastWindowAccumRewards = 0.0
         self.lastWindowAccumRewards += state.getScore()
 
+
         NUM_EPS_UPDATE = 100
         if self.episodesSoFar % NUM_EPS_UPDATE == 0:
+
             print('Reinforcement Learning Status:')
             windowAvg = self.lastWindowAccumRewards / float(NUM_EPS_UPDATE)
             if self.episodesSoFar <= self.numTraining:
@@ -255,3 +259,4 @@ class ReinforcementAgent(ValueEstimationAgent):
         if self.episodesSoFar == self.numTraining:
             msg = 'Training Done (turning off epsilon and alpha)'
             print('%s\n%s' % (msg,'-' * len(msg)))
+

@@ -1,0 +1,11 @@
+layout,average_score,win_rate
+./layouts\ML_capsuleClassic.lay,"1037.7","33/40 (0.82)"
+./layouts\ML_capsuleClassic2.lay,"1050.975","31/40 (0.78)"
+./layouts\ML_contestClassic.lay,"936.85","20/40 (0.50)"
+./layouts\ML_contestClassic2.lay,"987.4","25/40 (0.62)"
+./layouts\ML_mediumClassic.lay,"1020.75","21/40 (0.53)"
+./layouts\ML_mediumClassic2.lay,"844.35","17/40 (0.42)"
+./layouts\ML_openClassic.lay,"1361.075","34/40 (0.85)"
+./layouts\ML_openClassic2.lay,"628.175","17/40 (0.42)"
+./layouts\ML_tightClassic.lay,"781.15","23/40 (0.57)"
+./layouts\ML_tightClassic2.lay,"906.75","27/40 (0.68)"

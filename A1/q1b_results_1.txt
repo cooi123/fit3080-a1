@@ -1,0 +1,110 @@
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_bigCorners.lay
+Number of node expansions: 156
+Path found with total cost of 44 in 0.0030000210 seconds
+pathLength: [44]
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_mediumCorners2.lay
+Number of node expansions: 156
+Path found with total cost of 49 in 0.0029950142 seconds
+pathLength: [49]
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_tinyCorners.lay
+Number of node expansions: 8
+Path found with total cost of 3 in 0.0010008812 seconds
+pathLength: [3]
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_bigCorners2.lay
+Number of node expansions: 255
+Path found with total cost of 43 in 0.0053687096 seconds
+pathLength: [43]
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_openCorners.lay
+Number of node expansions: 242
+Path found with total cost of 23 in 0.0050404072 seconds
+pathLength: [23]
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_tinyCorners2.lay
+Number of node expansions: 2
+Path found with total cost of 1 in 0.0000000000 seconds
+pathLength: [1]
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_closed.lay
+Number of node expansions: 58
+Path found with total cost of 38 in 0.0009882450 seconds
+pathLength: [38]
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_openCorners2.lay
+Number of node expansions: 164
+Path found with total cost of 13 in 0.0029990673 seconds
+pathLength: [13]
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_trickyCorners.lay
+Number of node expansions: 19
+Path found with total cost of 10 in 0.0009992123 seconds
+pathLength: [10]
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_mediumCorners.lay
+Number of node expansions: 31
+Path found with total cost of 18 in 0.0015034676 seconds
+pathLength: [18]
+Loading SearchAgent from <module 'SearchAgent' from './agents\\searchAgents.py'>
+Loading q1b_solver from <module 'q1b_solver' from './solvers\\q1b_solver.py'>
+Loading q1b_problem from <module 'q1b_problem' from './problems\\q1b_problem.py'>
+[SearchAgent] using search function q1b_solver
+[SearchAgent] using problem type q1b_problem
+Loading RandomGhost from <module 'RandomGhost' from './agents\\randomGhost.py'>
+layouts/q1b_smallCorners.lay
+Number of node expansions: 30
+Path found with total cost of 14 in 0.0009984970 seconds
+pathLength: [14]

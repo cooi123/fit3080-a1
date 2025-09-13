@@ -1,0 +1,31 @@
+layout,average_score,win_rate,model
+./layouts\ML_capsuleClassic.lay,"529.475","25/40 (0.62)",models/q3_weights_relu.model
+./layouts\ML_capsuleClassic2.lay,"555.5","28/40 (0.70)",models/q3_weights_relu.model
+./layouts\ML_contestClassic.lay,"479.1","14/40 (0.35)",models/q3_weights_relu.model
+./layouts\ML_contestClassic2.lay,"118.65","8/40 (0.20)",models/q3_weights_relu.model
+./layouts\ML_mediumClassic.lay,"236.175","10/40 (0.25)",models/q3_weights_relu.model
+./layouts\ML_mediumClassic2.lay,"37.9","5/40 (0.12)",models/q3_weights_relu.model
+./layouts\ML_openClassic.lay,"1036.275","29/40 (0.72)",models/q3_weights_relu.model
+./layouts\ML_openClassic2.lay,"671.9","19/40 (0.47)",models/q3_weights_relu.model
+./layouts\ML_tightClassic.lay,"484.95","20/40 (0.50)",models/q3_weights_relu.model
+./layouts\ML_tightClassic2.lay,"484.95","20/40 (0.50)",models/q3_weights_relu.model
+./layouts\ML_capsuleClassic.lay,"-128.15","2/40 (0.05)",models/q3_weights_sigmoid.model
+./layouts\ML_capsuleClassic2.lay,"-46.325","7/40 (0.17)",models/q3_weights_sigmoid.model
+./layouts\ML_contestClassic.lay,"29.9","2/40 (0.05)",models/q3_weights_sigmoid.model
+./layouts\ML_contestClassic2.lay,"-112.15","0/40 (0.00)",models/q3_weights_sigmoid.model
+./layouts\ML_mediumClassic.lay,"109.15","1/40 (0.03)",models/q3_weights_sigmoid.model
+./layouts\ML_mediumClassic2.lay,"-345.925","0/40 (0.00)",models/q3_weights_sigmoid.model
+./layouts\ML_openClassic.lay,"316.85","11/40 (0.28)",models/q3_weights_sigmoid.model
+./layouts\ML_openClassic2.lay,"252.025","8/40 (0.20)",models/q3_weights_sigmoid.model
+./layouts\ML_tightClassic.lay,"-172.9","2/40 (0.05)",models/q3_weights_sigmoid.model
+./layouts\ML_tightClassic2.lay,"-172.9","2/40 (0.05)",models/q3_weights_sigmoid.model
+./layouts\ML_capsuleClassic.lay,"698.025","32/40 (0.80)",models/q3_weights_tanh.model
+./layouts\ML_capsuleClassic2.lay,"834.875","32/40 (0.80)",models/q3_weights_tanh.model
+./layouts\ML_contestClassic.lay,"787.75","22/40 (0.55)",models/q3_weights_tanh.model
+./layouts\ML_contestClassic2.lay,"663.275","21/40 (0.53)",models/q3_weights_tanh.model
+./layouts\ML_mediumClassic.lay,"441.675","11/40 (0.28)",models/q3_weights_tanh.model
+./layouts\ML_mediumClassic2.lay,"51.35","6/40 (0.15)",models/q3_weights_tanh.model
+./layouts\ML_openClassic.lay,"1154.25","33/40 (0.82)",models/q3_weights_tanh.model
+./layouts\ML_openClassic2.lay,"737.725","22/40 (0.55)",models/q3_weights_tanh.model
+./layouts\ML_tightClassic.lay,"638.3","21/40 (0.53)",models/q3_weights_tanh.model
+./layouts\ML_tightClassic2.lay,"638.3","21/40 (0.53)",models/q3_weights_tanh.model

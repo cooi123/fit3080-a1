@@ -304,6 +304,7 @@ class PerceptronPacman:
             # log_loss_history.append(epoch_loss)
             mse = self.mse(X_validate, validationLabels)
             mse_history.append(mse)
+            log_loss_history.append(loss)
             if i %100 == 0:
                 print(f"Iteration {i}: Loss: {loss}, MSE Validation: {mse}")
             #Early stopping
@@ -331,9 +332,7 @@ class PerceptronPacman:
             metadata = f.readline().strip()
         metadata = eval(metadata.replace('#', '').strip())
         print(metadata)
-        self.learning_rate = metadata["learning_rate"]
-        self.max_iterations = metadata["num_iterations"]
-        self.activation_function = metadata["activation_function"]
+        self.activation_function = metadata.get("activation_function", self.activation_function)
         self.features_to_use = metadata.get("features", self.features_to_use)
         #load weights
         self.weights = np.loadtxt(weights_path)

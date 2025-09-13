@@ -1,0 +1,11 @@
+layout,average_score,win_rate,model
+./layouts\ML_capsuleClassic.lay,"925.625","27/40 (0.68)",./models/q3_weights_multi.model.npz
+./layouts\ML_capsuleClassic2.lay,"81.55","7/40 (0.17)",./models/q3_weights_multi.model.npz
+./layouts\ML_contestClassic.lay,"623.7","10/40 (0.25)",./models/q3_weights_multi.model.npz
+./layouts\ML_contestClassic2.lay,"278.875","8/40 (0.20)",./models/q3_weights_multi.model.npz
+./layouts\ML_mediumClassic.lay,"422.275","7/40 (0.17)",./models/q3_weights_multi.model.npz
+./layouts\ML_mediumClassic2.lay,"362.8","3/40 (0.07)",./models/q3_weights_multi.model.npz
+./layouts\ML_openClassic.lay,"1314.975","38/40 (0.95)",./models/q3_weights_multi.model.npz
+./layouts\ML_openClassic2.lay,"735.875","21/40 (0.53)",./models/q3_weights_multi.model.npz
+./layouts\ML_tightClassic.lay,"600.175","22/40 (0.55)",./models/q3_weights_multi.model.npz
+./layouts\ML_tightClassic2.lay,"600.175","22/40 (0.55)",./models/q3_weights_multi.model.npz
